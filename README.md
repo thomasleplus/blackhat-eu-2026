@@ -33,7 +33,7 @@ The repository contains only public schedule data.
 ## Commands
 
 ```sh
-node --test tests/              # run the tests
+node --test tests/*.test.js     # run the tests
 python3 scripts/build_data.py   # rebuild data/sessions.json after saving raw/sessions.json
 python3 scripts/make_icons.py   # redraw the icons
 python3 -m http.server 8026     # serve locally on http://localhost:8026

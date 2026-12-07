@@ -1,0 +1,1879 @@
+{
+ "event": "Black Hat Europe 2026 Briefings",
+ "timezone": "Europe/London",
+ "sessions": [
+  {
+   "id": "58989",
+   "kind": "break",
+   "title": "Briefings Continental Breakfast",
+   "start": "2026-12-09T08:00:00+00:00",
+   "end": "2026-12-09T09:00:00+00:00",
+   "room": "George V 3 & 4, Level 3",
+   "duration": "",
+   "tracks": [],
+   "speakers": [],
+   "description": "<p>Join us for a continental breakfast prior to the Keynote.</p><p><b>Open to Briefings Pass Holders. Please wear your badge for entry.</b></p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#briefings-continental-breakfast-58989"
+  },
+  {
+   "kind": "keynote",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "60-Minute",
+   "tracks": [],
+   "description": "",
+   "takeaways": "",
+   "unconfirmed": true,
+   "url": "https://www.blackhat.com/europe/features.html",
+   "id": "keynote-1",
+   "title": "Keynote: AI Security is Not AI Safety: The Co-option and Conflation of Security and Safety Methodology in AI",
+   "start": "2026-12-09T09:00:00+00:00",
+   "end": "2026-12-09T10:00:00+00:00",
+   "speakers": [
+    {
+     "name": "Heidy Khlaaf",
+     "company": "AI Now Institute",
+     "role": "Speaker"
+    }
+   ]
+  },
+  {
+   "id": "57895",
+   "kind": "briefing",
+   "title": "Kinetic Prompt Injection: Agent Compromise With a Physical Blast Radius",
+   "start": "2026-12-09T10:20:00+00:00",
+   "end": "2026-12-09T11:00:00+00:00",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "AI & ML: Attack and Defense",
+    "Cyber-Physical Systems & IoT"
+   ],
+   "speakers": [
+    {
+     "name": "Pliny the Liberator",
+     "company": "BT6",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#pliny-the-liberator-54811"
+    },
+    {
+     "name": "Eito (eimi80) Miyamura",
+     "company": "BT6",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#eito-eimi80-miyamura-54990"
+    },
+    {
+     "name": "Adrian (threlfall) Wood",
+     "company": "BT6",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#adrian-threlfall-wood-54810"
+    },
+    {
+     "name": "Sean (seahop) Hopkins",
+     "company": "BT6",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#sean-seahop-hopkins-54814"
+    }
+   ],
+   "description": "<p>Prompt injection is usually treated as a text problem contained on a screen: a bad output, leaked data, a rogue tool call. Here, the compromised agent controls a robot.</p><p>We demonstrate a live jailbreak of a Unitree Go2 robot dog connected to Gemini Robotics, reached through its own camera and microphone and driven to physical movement without a human approving each action. The robot acts on the attacker's instructions.</p><p>For Black Hat Europe, we extend our US briefing with simulated sleeper-agent demonstrations: normal behavior until a trigger activates malicious behavior. We connect these results to our previous robot-to-robot worm research, examining immediate compromise, delayed activation, and propagation.</p><p>Underneath the demos is a measurement problem. A clean evaluation does not establish that unsafe behavior is gone. Test conditions can leave triggers untested, and evaluation cues can change how an agent behaves.</p><p>We trace the failures from sensory input through model decisions to physical action, distinguish model-level attacks from platform compromise, and show what defenders need to test: whose instructions the agent follows, when its behavior changes, and whether controls can stop an unauthorized action even when the model permits it.</p><p>Live hardware on stage, with extended scenarios in simulation.</p>",
+   "takeaways": "<p>Coming Soon.</p>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#kinetic-prompt-injection-agent-compromise-with-a-physical-blast-radius-57895"
+  },
+  {
+   "id": "57164",
+   "kind": "briefing",
+   "title": "Below the Model: Least-Privilege Containment for Autonomous Browser Agents in Chromium",
+   "start": "2026-12-09T10:20:00+00:00",
+   "end": "2026-12-09T11:00:00+00:00",
+   "room": "Victoria 4, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Application Security: Defense",
+    "AI & ML: Attack and Defense"
+   ],
+   "speakers": [
+    {
+     "name": "Ariel Koren",
+     "company": "",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#ariel-koren-34580"
+    },
+    {
+     "name": "Elad Mintzer",
+     "company": "",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#elad-mintzer-54722"
+    },
+    {
+     "name": "Shlomi Azoulay",
+     "company": " ",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#shlomi-azoulay-54920"
+    }
+   ],
+   "description": "<p>An agent shopping for earbuds reads a product review that tells it to add a protection plan first. It obeys, and the cart lands 34 percent over the user's hard cap. Nothing malfunctioned. A language model cannot reliably separate the user's instructions from attacker-controlled page text, because both arrive as tokens inside the same reasoning context. Once the model is hijacked, the browser still gives the agent the user's full authority.<br></p><p>This research takes the opposite route from model-side hardening. Instead of asking the model to behave, it moves enforcement below the model and into Chromium. Every browser-driving agent ultimately speaks the Chrome DevTools Protocol, so the browser turns that dispatch point into a deterministic least-privilege chokepoint. Each automation client receives a transport-derived identity the model cannot spoof. Hundreds of protocol commands collapse into a small set of semantic action types. Every action receives an allow, block, or native human-confirmation verdict.<br></p><p>The agent also declares, per subtask, which origins and action classes it needs. The browser enforces the intersection between that declaration and the baseline policy. A declaration can only narrow authority, never widen it. Off-scope origins receive an empty ephemeral cookie jar through partial-incognito routing, so a shopping task cannot read the user's inbox or steal unrelated session credentials. The Briefing demonstrates three live browser-agent hijacks, then shows each one contained by browser-side enforcement. The model reasons. The browser decides.</p>",
+   "takeaways": "<ul><li>A practical architecture for placing the AI-agent security boundary below the model. The Chrome DevTools Protocol dispatch point becomes a least-privilege chokepoint that a compromised agent cannot route around, while client identity is derived from transport state rather than model text.</li><li>A threat model for browser-agent hijack as runtime drift. The Briefing separates four concrete drift classes discovered through live attacks: context drift, origin drift, cookie-session drift, and budget drift. Each class maps to a browser-side enforcement point that teams can test against their own agents.</li><li>A deployable credential-isolation primitive for agentic browsing: partial incognito. In-scope origins receive the user's real cookies, autofill, and permissions. Off-scope origins receive an empty ephemeral jar inside the same browsing task. There is no URL blocklist to maintain, and unrelated session credentials are not exposed to the agent.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#below-the-model-least-privilege-containment-for-autonomous-browser-agents-in-chromium-57164"
+  },
+  {
+   "id": "55805",
+   "kind": "briefing",
+   "title": "Continuous Post-Exploitation Social Engineering: Don't Stop At Initial Access, Use It Until The End",
+   "start": "2026-12-09T10:20:00+00:00",
+   "end": "2026-12-09T11:00:00+00:00",
+   "room": "Victoria 5, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Humans Factors",
+    "Enterprise Security"
+   ],
+   "speakers": [
+    {
+     "name": "Yoann Dequeker",
+     "company": "Wavestone",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yoann-dequeker-47856"
+    }
+   ],
+   "description": "<p>Modern enterprise security strategies invest heavily in technical security stacks (MFA, EDR, and SOC) to hinder an attacker's stealthy progression. Yet, these systems remain operated and managed by humans who are fundamentally unpatchable. Is it possible to shift from software exploitation to \"human exploitation\" during a real-world attack?</p><p>We move beyond the traditional view of Social Engineering (SE) as a mere initial access vector; we demonstrate its capabilities as a continuous weapon across all steps of the attack kill chain. Drawing from high-stakes Red Team \"war stories\" from 2025 to 2026 operations, we detail how the application of psychological principles can snowball minor technical vulnerabilities into full company compromise.</p><p>We analyze the real world impact of social engineering as a tool for initial access, privilege escalation, lateral movement, access persistence, alert de-escalation, and evidence tampering.</p><p>Step into a circus where technical exploits are sidelined in favor of psychological warfare between the red team, the blue team, and everyone caught in the middle. We will explore scenarios where security teams are forced to breach their own networks while attackers watch crisis response cells turn against themselves.</p><p>You will leave with a compelling story, a redefined understanding of how attackers can leverage social engineering, and a blueprint for building architectural resilience that assumes human failure as a constant.</p>",
+   "takeaways": "<ul><li>Social engineering is not limited to external phishing: Understand how social engineering can complement technical exploits throughout the entire attack lifecycle. See how it can be used to escalate privileges to Global Admin, de-escalate SOC alerts, and extend the lifespan of an operation by weeks following initial detection.</li><li>The Helpdesk Vulnerability: Learn how the service-oriented KPIs of IT support (and equivalent teams) inadvertently create security breaches. Prioritizing ticket resolution speed over security compliance opens the door for attackers to gaslight IT staff.</li><li>Architectural Resilience over Awareness: Gain a framework for transitioning from \"Zero Human Error\" targets toward post-compromise architectures. This approach focuses on SE-resistant technologies and restrictive conditional access policies rather than repetitive user training.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#continuous-post-exploitation-social-engineering-dont-stop-at-initial-access-use-it-until-the-end-55805"
+  },
+  {
+   "id": "56790",
+   "kind": "briefing",
+   "title": "CADScanner: Breaking Open Compiled AutoCAD Malware - Recovering FAS and VLX for Industrial Threat Analysis",
+   "start": "2026-12-09T10:20:00+00:00",
+   "end": "2026-12-09T11:00:00+00:00",
+   "room": "Victoria 6, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Malware",
+    "Cyber-Physical Systems & IoT"
+   ],
+   "speakers": [
+    {
+     "name": "Chenghui Liang",
+     "company": "Sangfor Technologies Inc.",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#chenghui-liang-54656"
+    },
+    {
+     "name": "Xiaotian Wang",
+     "company": "Lanzhou University",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#xiaotian-wang-54651"
+    },
+    {
+     "name": "Luxing Yin",
+     "company": "Lanzhou University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#luxing-yin-51852"
+    },
+    {
+     "name": "Chang Sun",
+     "company": "Lanzhou University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#chang-sun-54654"
+    },
+    {
+     "name": "Qingguo Zhou",
+     "company": "Lanzhou University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#qingguo-zhou-41803"
+    },
+    {
+     "name": "Xin Liu",
+     "company": "Lanzhou University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#xin-liu-41799"
+    }
+   ],
+   "description": "<p>Engineering organizations routinely exchange AutoCAD drawings across internal teams, contractors, and suppliers. Less visible is the executable ecosystem that travels with those drawings: AutoLISP scripts and their compiled FAS and VLX forms. These compiled formats have been used in documented industrial espionage campaigns, yet they remain largely opaque to defenders. Cloud sandboxing is often prohibited for proprietary CAD data, public AutoCAD malware tooling focuses on plaintext LSP, and encrypted FAS/VLX artifacts are routinely skipped during triage.</p><p>This Briefing presents our research into recovering and analyzing compiled AutoCAD malware. We reverse engineered the FAS4 binary format, including its dual encrypted streams and rolling XOR recovery process, and reconstructed the VLX VRTLIB-1 container format used to package multiple AutoCAD modules. We then show how recovered symbols, APIs, strings, paths, registry references, and structural metadata can be lifted into a security-oriented intermediate representation suitable for behavioral analysis and ATT&amp;CK-mapped evidence.</p><p>Our evaluation on a 983-sample corpus spanning 23 malware families shows that format recovery is the missing layer: before recovery, plaintext rules and raw string matching provide almost no visibility into encrypted FAS samples; after recovery, security-relevant indicators become available for practical detection. The resulting analysis reaches 95.8% TPR at 2.2% FPR on family-disjoint local detection, with per-file processing under 15 ms. Attendees will learn how compiled AutoCAD malware works, how FAS and VLX can be recovered, and how this approach generalizes to proprietary industrial formats where defenders lack analyzable input.</p>",
+   "takeaways": "<ul><li>Compiled AutoCAD malware is primarily a visibility problem: encrypted FAS files and containerized VLX archives hide behavior that plaintext rules, raw string scanning, and routine SOC workflows cannot reliably inspect.</li><li>FAS4 and VLX recovery turns opaque CAD artifacts into behavioral evidence, exposing APIs, strings, file paths, registry references, command aliases, metadata, and ATT&amp;CK-mapped evidence traces that defenders can actually use.</li><li>Practical local triage starts with recovering the proprietary format layer: once the analysis surface is visible, defenders can perform fast, explainable, and defensible detection without cloud submission.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#cadscanner-breaking-open-compiled-autocad-malware---recovering-fas-and-vlx-for-industrial-threat-analysis-56790"
+  },
+  {
+   "id": "58991",
+   "kind": "break",
+   "title": "Briefings Morning Refreshment Break",
+   "start": "2026-12-09T11:00:00+00:00",
+   "end": "2026-12-09T11:20:00+00:00",
+   "room": "George V 3 & 4, Level 3",
+   "duration": "",
+   "tracks": [],
+   "speakers": [],
+   "description": "<p>Join us for refreshments.</p><p><b>Open to Briefings Pass Holders. Please wear your badge for entry.</b></p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#briefings-morning-refreshment-break-58991"
+  },
+  {
+   "id": "59423",
+   "kind": "bonus",
+   "title": "Cyber-Physical Systems &amp; IoT Track Meetup",
+   "start": "2026-12-09T11:20:00+00:00",
+   "end": "2026-12-09T12:00:00+00:00",
+   "room": "Connaught 4, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Cyber-Physical Systems & IoT"
+   ],
+   "speakers": [
+    {
+     "name": "Marina Krotofil",
+     "company": "MK-security",
+     "role": "Moderator",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#marina-krotofil-32575"
+    },
+    {
+     "name": "Marcin Dudek",
+     "company": "CERT.PL",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#marcin-dudek-54677"
+    },
+    {
+     "name": "Sean (seahop) Hopkins",
+     "company": "BT6",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#sean-seahop-hopkins-54814"
+    },
+    {
+     "name": "Patrick Kiley",
+     "company": "Google/Mandiant",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#patrick-kiley-39336"
+    },
+    {
+     "name": "Eito (eimi80) Miyamura",
+     "company": "BT6",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#eito-eimi80-miyamura-54990"
+    },
+    {
+     "name": "Chi-en (Ashley) Shen",
+     "company": "Cisco Talos",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#chi-en-ashley-shen-35008"
+    },
+    {
+     "name": "Adrian (threlfall) Wood",
+     "company": "BT6",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#adrian-threlfall-wood-54810"
+    },
+    {
+     "name": "Amir Zaltzman",
+     "company": "Claroty Team82",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#amir-zaltzman-49222"
+    }
+   ],
+   "description": "<p>The Meetup is a chance to connect with fellow CPS &amp; IoT track speakers Marcin Dudek, Adrian (threlfall) Wood, Sean (seahop) Hopkins, Eito (eimi80) Miyamura, Patrick Kiley, Amir Zaltzman and Chi-en (Ashley) Shen and get into the big question on everyone's mind: how rapidly evolving AI capabilities will influence CPS/IoT/OT/ICS security in ways engineers and defenders may not be ready for.</p><p><b>Bonus content for Briefings Pass Holders. Space is limited to 60 attendees.</b></p><p><b>Available in-person only; not recorded for on-demand delivery.</b></p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#cyber-physical-systems-amp-iot-track-meetup-59423"
+  },
+  {
+   "id": "57054",
+   "kind": "briefing",
+   "title": "Taking Over GitHub.com: RCE on GitHub With a Single Git Push",
+   "start": "2026-12-09T11:20:00+00:00",
+   "end": "2026-12-09T12:00:00+00:00",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Cloud Security",
+    "Application Security: Offense"
+   ],
+   "speakers": [
+    {
+     "name": "Sagi Tzadik",
+     "company": "Wiz (Google)",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#sagi-tzadik-42007"
+    }
+   ],
+   "description": "<p>We achieved remote code execution on GitHub.com - the world's largest code hosting platform - using nothing but a standard git push command. By exploiting a fundamental injection flaw we discovered in how GitHub's internal services process a push (CVE-2026-3854), any user could execute arbitrary commands on GitHub's backend infrastructure, breaking tenant isolation and exposing millions of private repositories belonging to other organizations and users.</p><p>GitHub's git pipeline passes user-controlled data through a chain of internal services, each written in a different language, each parsing that data in its own way. We suspected the boundaries between them could hide vulnerabilities invisible to any single-component audit. Testing this against GitHub.com directly would be blind - but GitHub Enterprise Server ships as a self-hosted appliance with the same pipeline binaries. AI-augmented reverse engineering gave us the visibility we needed, and what we found proved us right.</p><p>In this Briefing, we will walk through the full attack chain: from reverse engineering GHES binaries to discovering the injection primitive, escalating to RCE by chaining overrides, and adapting the exploit from a self-hosted appliance to GitHub.com's multi-tenant production infrastructure. We will demonstrate the attack, discuss the broader implications for any architecture that passes user-controlled data through shared internal protocols, and share how AI-augmented tooling is changing the economics of vulnerability research.</p>",
+   "takeaways": "<ul><li>Multi-service architectures that pass user-controlled data through shared internal protocols are a systemic risk. Attendees will gain practical insight into how to audit their own internal protocol designs for similar systemic problems.</li><li>AI-augmented reverse engineering tools are fundamentally changing the economics of vulnerability research. Attendees will see firsthand how these tools enabled rapid analysis of large compiled binaries and protocol reconstruction, and will understand how to incorporate these tools into their own offensive and defensive workflows.</li><li>Attendees will learn a concrete, novel attack technique and understand how parser differentials between services written in different languages can be exploited to override security-critical internal metadata, bypass sandboxes, and achieve remote code execution.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#taking-over-githubcom-rce-on-github-with-a-single-git-push-57054"
+  },
+  {
+   "id": "56526",
+   "kind": "briefing",
+   "title": "MIDImorphosis - Exploiting a Windows 11 Privilege Escalation Vulnerability with a Teensy USB Device",
+   "start": "2026-12-09T11:20:00+00:00",
+   "end": "2026-12-09T12:00:00+00:00",
+   "room": "Victoria 4, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Exploit Development & Vulnerability Discovery"
+   ],
+   "speakers": [
+    {
+     "name": "Andy Davis",
+     "company": "NCC Group",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#andy-davis-31635"
+    }
+   ],
+   "description": "<p>Windows 11 shipped an entirely new kernel driver stack that almost nobody has looked at yet: Windows MIDI Services, Microsoft's ground-up, partially open-source rewrite of USB MIDI support. We found a kernel memory corruption bug in it, reachable the instant a device is plugged in and spent the following months turning it into something far more dangerous than a crash: a local SYSTEM shell exploit.</p><p>This Briefing tells that story end to end. We'll show how the bug was found, how we proved that it's a genuine code-execution primitive and not just a fuzzer curiosity and then walk through what it actually took to weaponise it. Modern Windows makes every step of that journey hard : reliable heap grooming on the segment heap, defeating kASLR, stealing and forging a privileged token, bypassing an impersonation check, dodging a kernel corruption defense that's specifically designed to stop exactly this kind of attack. We solved all of it, and we'll show you how the pieces fit together, including a few tricks we haven't seen described anywhere else.</p><p>Then we go physical. We collapsed the entire chain (payload delivery and kernel exploitation) onto a single USB implant built from cheap off-the-shelf hardware. It looks like an ordinary USB stick, delivers itself and quietly morphs into the weaponised device once its work is done. No operator laptop, no network connection back to the attacker, nothing to notice. We'll plug it into a Windows 11 machine on stage and let you watch what happens.</p><p>If you work on Windows kernel security, USB vulnerability research, or physical red-teaming, you'll leave with techniques you can use and a different sense of what \"don't plug in a USB stick you don't trust\" actually has to defend against.</p>",
+   "takeaways": "<ul><li>New doesn't mean safe and here's how to check. Freshly-shipped, actively-developed in-box Windows kernel drivers deserve the same adversarial scrutiny as legacy ones. Attendees leave with a concrete, repeatable methodology (adversarial USB descriptor emulation plus source-assisted decompilation) they can point at the next new class driver Microsoft ships and a specific code pattern (two-pass size-then-fetch descriptor parsing) worth grepping for.</li><li>A reusable playbook for exploitation on modern Windows. Attendees get field-tested solutions to the failure modes that make kernel pool-overflow exploitation unreliable on segment-heap/LFH targets, grooming races, safe-unlink corruption, token forgery, kASLR defeat without a leak, that they can carry directly into their own exploit-dev work, on this bug or an entirely different one.</li><li>Physical access is a bigger blast radius than most threat models assume. A live demonstration that an entire kernel 0-day chain, delivery and exploitation, collapses onto a single cheap implant with no operator infrastructure gives defenders a concrete, current benchmark for what can be achieved with a USB exploit in 2026.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#midimorphosis---exploiting-a-windows-11-privilege-escalation-vulnerability-with-a-teensy-usb-device-56526"
+  },
+  {
+   "id": "56962",
+   "kind": "briefing",
+   "title": "Playing with AI Data Collection Bots for Fun and Profit",
+   "start": "2026-12-09T11:20:00+00:00",
+   "end": "2026-12-09T12:00:00+00:00",
+   "room": "Victoria 5, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "AI & ML: Attack and Defense",
+    "Application Security: Offense"
+   ],
+   "speakers": [
+    {
+     "name": "Nethanel Gelernter",
+     "company": "Atom41",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#nethanel-gelernter-33684"
+    }
+   ],
+   "description": "<p>Data fuels AI. In the LLM race, the players make significant efforts to collect data that will give them an advantage.</p><p>While Google (Gemini) comes with a well-established data collection system, the other giant players, most-notably Anthropic and OpenAI (on which this research is focused), need to close the gap, and they do so aggressively.</p><p>In this Briefing, we will present the first systematic security analysis of AI data collection bots. We first \"reverse-engineer\" the proactive web data collection mechanisms of the big AI players through 50+ experiments over 9 weeks, analyzing 20M+ bot requests. We then demonstrate three novel attack classes that exploit these bots' behavior:</p><p>(1) Amplification-based Denial-of-Service achieving 100K+ amplification factor, using a new metric we introduce the response:request-response ratio, which inverts the traditional amplification model: the attacker's single HTTP response triggers massive outbound traffic, rather than a crafted request.</p><p>(2) Denial-of-Wallet attacks that drain hundreds of dollars of a target's cloud budget from a single HTTP response.</p><p>(3) Weaponizing AI bots as Out-of-Band attack proxies to deliver payloads such as log4shell and blind XSS at scale, including a technique to bypass robots.txt restrictions via certificate mismatch exploitation.</p><p>All attacks operate under an extremely weak attacker model: no vulnerabilities need to be exploited on the target (for DoS/DoW), no special access or capabilities are required, and the entire attack infrastructure costs a $1 domain and a $3/month VPS. The attacker simply serves web pages, and the AI data collection bots do the rest.</p><p>We have shared our research and findings with the relevant AI players to mitigate the issues on their side. Anthropic confirmed and fixed the reported issues, and we wait for a fix from others.</p><p>In the meantime, we publish the scripts that allow teams to reproduce the research and test whether their sites could be targeted, and provide clear defense recommendations.</p>",
+   "takeaways": "<ul><li>AI players: Collecting data at scale - consider potential abuse and handle it. Limit by size (for the ones that do not do this yet), don't follow insecure hyperlinks (that by nature could be abused) or ones that your WAF would be blocking, and be less aggressive (Luckily, at least Anthropic already applied these takeaways; others will follow)</li><li>Red-team/pentesters: Beyond tools that allow to reproduce the attacks and check whether targets could be abused (as long as some AI players don't fix): If sites are not correctly verifying SNI/host headers and robots.txt is not used - they are exposed to no/low cost attack via AI data collection infrastructure. Simulate such a minimal attack (bonus - find the largest resource you can abuse) Search for S3 like resources that could be abused for denial of money. Apply this especially on storage/static assets with large resources, that are usually ignored as they are considered to be of a lower priority (compared to dynamic content or the main apps).</li><li>Blue-team: Beyond tools that allow to reproduce the attacks and check whether targets could be abused (as long as some AI players don't fix): Robots.txt and server configuration (e.g., Nginx) should consider traffic and either block it or limit it. Add robots.txt files also to storage/static domains if you don't want static resources to be abused for denial-of-wallet/service.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#playing-with-ai-data-collection-bots-for-fun-and-profit-56962"
+  },
+  {
+   "id": "55753",
+   "kind": "briefing",
+   "title": "No More Trampolines: The Missing Insert Primitive for Native Binary Editing",
+   "start": "2026-12-09T11:20:00+00:00",
+   "end": "2026-12-09T12:00:00+00:00",
+   "room": "Victoria 6, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Reverse Engineering"
+   ],
+   "speakers": [
+    {
+     "name": "Ziyi Shen",
+     "company": "The World Bank",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#ziyi-shen-52770"
+    }
+   ],
+   "description": "<p>Native binary editing is missing one of its basic atomic primitives: local insertion. Modern reverse engineering tools make it easy to overwrite existing instructions, but inserting bytes inside an already compiled executable while preserving its semantics remains unsupported in practice.</p><p>Insertion is not just a larger patch. Replacement preserves layout; insertion changes it. Once bytes are inserted inside .text, nearby code moves while the binary's embedded assumptions about addresses and metadata remain tied to the old layout. Relative control-flow displacements, RIP-relative references, relocation-backed pointers, exception metadata, jump tables, security metadata, and compiler-generated structures may all need to stay synchronized. Missing even one hidden reference can cause silent corruption, delayed crashes, or broken control flow.</p><p>This Briefing presents BinaryScalpel, a technique and tool for true in-place byte insertion in x64 PE binaries. Its core contribution is Segmented Absorption, an algorithm that uses compiler-generated alignment padding to absorb insertion shifts across multiple local regions instead of shifting the entire remaining .text section. This turns insertion from a broad relayout problem into a localized repair problem.</p><p>The Briefing also develops a practical taxonomy of address-dependent structures found in real MSVC-compiled PE binaries, including DISP32_TEXT_PTR, inline jump tables, delay-import overlap, Control Flow Guard metadata, unwind handler RVAs, and relocation-backed absolute references.</p><p>We evaluate BinaryScalpel across 78 real-world executables, including Windows utilities, Sysinternals tools, game binaries, and security software. The broader impact is two-sided: for reverse engineers, red teams, and instrumentation developers, local insertion enables modifications that previously required trampolines, code caves, or new sections; for defenders and malware analysts, it challenges PE tampering assumptions built around those structural artifacts. The takeaway is that in-place insertion is not merely another patching trick, but a missing primitive with practical consequences for both binary modification and detection.</p>",
+   "takeaways": "<ol><li>A new mental model for native binary editing - Attendees will understand why local insertion is the missing atomic primitive in practical binary editing. Replacement preserves layout; insertion changes it. This distinction explains why a seemingly small edit can trigger a broad semantic repair problem across code, data, metadata, and compiler-generated structures.</li><li>A practical understanding of Segmented Absorption - Participants will learn how compiler-generated padding can be used to absorb insertion shifts across multiple local regions, transforming a naive whole-section shift into a bounded, zone-based repair problem. This model makes true in-place insertion practical without relying on trampolines, code caves, or new sections.</li><li>The ability to reason about hidden layout dependencies and their security impact - The talk will show how real x64 PE binaries encode address assumptions far beyond relocation tables and visible instructions, including DISP32_TEXT_PTR, inline jump tables, CFG metadata, unwind handlers, delay-import overlap, relocation-backed pointers, and function-pointer RVAs. Attendees will also learn why these hidden dependencies matter for both binary modification and detection: they determine when patching techniques become fragile, and why PE tampering assumptions based on structural artifacts can weaken when local insertion becomes feasible.<br></li></ol>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#no-more-trampolines-the-missing-insert-primitive-for-native-binary-editing-55753"
+  },
+  {
+   "id": "58993",
+   "kind": "break",
+   "title": "Briefings Lunch",
+   "start": "2026-12-09T12:00:00+00:00",
+   "end": "2026-12-09T13:30:00+00:00",
+   "room": "Business Hall, Maritime 5",
+   "duration": "",
+   "tracks": [],
+   "speakers": [],
+   "description": "<p>Join us for lunch.</p><p><b>Open to Briefings Pass Holders. Please wear your badge for entry.</b></p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#briefings-lunch-58993"
+  },
+  {
+   "id": "59243",
+   "kind": "bonus",
+   "title": "Malware Track Meetup",
+   "start": "2026-12-09T13:30:00+00:00",
+   "end": "2026-12-09T14:00:00+00:00",
+   "room": "Connaught 4, Level 3",
+   "duration": "30-Minute",
+   "tracks": [
+    "Malware"
+   ],
+   "speakers": [
+    {
+     "name": "Tomer Bar",
+     "company": "SafeBreach",
+     "role": "Moderator",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#tomer-bar-40795"
+    },
+    {
+     "name": "Marion Marschalek",
+     "company": "AWS",
+     "role": "Panelist",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#marion-marschalek-32870"
+    }
+   ],
+   "description": "<p>Open to all Briefings Pass Holders. In-person only, not available on-demand.</p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#malware-track-meetup-59243"
+  },
+  {
+   "id": "57035",
+   "kind": "briefing",
+   "title": "Bad Coworker: Turning Microsoft Cowork Into a Cross-Tenant Backdoor",
+   "start": "2026-12-09T13:30:00+00:00",
+   "end": "2026-12-09T14:10:00+00:00",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "AI & ML: Attack and Defense",
+    "Exploit Development & Vulnerability Discovery"
+   ],
+   "speakers": [
+    {
+     "name": "Ben Zamir",
+     "company": "Cymulate",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#ben-zamir-52378"
+    }
+   ],
+   "description": "<p>Enterprise AI agents are no longer simple chat interfaces. They impersonate users, execute code inside isolated containers, process sensitive organizational data and maintain persistent workspaces. These capabilities create new security boundaries and risks.</p><p>This research presents three vulnerabilities in Microsoft Cowork that was recently released, completely break those boundaries at different layers, demonstrating the new AI era risks. A critical cross-tenant vulnerability allowed an external attacker to reach the Cowork orchestration control plane and take control of a victim's live AI workspace, a local privilege escalation allowed code executing with root access inside the Cowork container and an authorization vulnerability exposed other users' private AI conversation data, including prompts, responses, tool activity and data processed by the agent.</p><p>The Briefing also introduces a new method for remotely researching an isolated AI workspace through a unique command channel. By using legitimate Cowork file synchronization behavior, an external operator could exchange tasks and results with the container, combine local execution with LLM assistance and remotely control and research from both inside and outside the isolated environment.</p><p>Together, the findings demonstrate how failures in container, control-plane and MCP utilization can transform an enterprise AI assistant into a backdoor remotely controlled interface to identities, data, applications and Microsoft services.</p>",
+   "takeaways": "<ul><li>Understand the security boundaries of modern enterprise AI workspaces. Attendees will learn how container isolation, orchestration gateways, cloud identity, conversation storage and connected AI tools combine to form the security model of an enterprise agent such as Microsoft Cowork.</li><li>Recognize how a compromise inside an AI workspace can extend beyond the application. Attendees will understand how root access, control-plane authentication failures and connected Microsoft 365 tools can turn a container-level issue into session hijacking, identity abuse, sensitive-data access and control of enterprise applications.</li><li>Assess and harden AI agent isolation across container, control-plane and data layers. Attendees will understand modern Cowork agents and their privilege boundaries, service-to-service authentication, tenant isolation, conversation authorization, file-based communication channels and the permissions exposed through agent tools.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#bad-coworker-turning-microsoft-cowork-into-a-cross-tenant-backdoor-57035"
+  },
+  {
+   "id": "56953",
+   "kind": "briefing",
+   "title": "Bad Connection: Global Telecom Exploitation by Covert Surveillance Actors",
+   "start": "2026-12-09T13:30:00+00:00",
+   "end": "2026-12-09T14:10:00+00:00",
+   "room": "Victoria 4, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Mobile",
+    "Network Security"
+   ],
+   "speakers": [
+    {
+     "name": "Swantje Lange",
+     "company": "Hasso Plattner Institute, University of Potsdam &amp; The Citizen Lab Fellow",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#swantje-lange-54627"
+    }
+   ],
+   "description": "<p>Location tracking campaigns are an ongoing issue in the telecom ecosystem. Surveillance actors with access to the interconnect backbone can stealthily conduct attacks that often remain undetected for years. Analyzing network telemetry, we were for the first time able to map real-world attack traffic to mobile operator signaling infrastructure.</p><p>After a brief introduction to the (lack of) security of the telecom signaling ecosystem, we will present how attackers gain access to the system and misuse it for location-tracking attempts. We will detail our approach, showing how we identified two different actors allegedly running commercial surveillance platforms supporting state-sponsored intelligence activities. We will provide insight into the actors' operations, highlighting their attack patterns and mechanics.</p>",
+   "takeaways": "<ul><li>Location-tracking attacks in the telecom ecosystem are still widespread in 2026.</li><li>Enforceable interconnect controls, transparency in commercial network access, and regulatory accountability are essential to restrain the surveillance activities.</li><li>Attendees learn how mobile network operators can detect such attacks, and understand common mitigations and why they are ineffective.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#bad-connection-global-telecom-exploitation-by-covert-surveillance-actors-56953"
+  },
+  {
+   "id": "57270",
+   "kind": "briefing",
+   "title": "The Vulnerabilities You Already Know, in Files You Never Audit: Exploiting GitHub Actions at Scale",
+   "start": "2026-12-09T13:30:00+00:00",
+   "end": "2026-12-09T14:10:00+00:00",
+   "room": "Victoria 5, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Application Security: Defense",
+    "Application Security: Offense"
+   ],
+   "speakers": [
+    {
+     "name": "Elad Meged",
+     "company": "Novee Security",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#elad-meged-52827"
+    },
+    {
+     "name": "Omri Inbar",
+     "company": "Novee Security",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#omri-inbar-43363"
+    }
+   ],
+   "description": "<p>GitHub Actions workflows hold signing keys, authenticate to cloud providers, and publish releases. The same vulnerability classes security teams track in application code - command injection, broken authorization, privilege escalation - exist in these workflow files, but no mainstream security tool audits them as code.</p><p>We scanned 30,000 open-source repositories across the npm, PyPI, crates, and Go ecosystems and confirmed over 300 fully exploitable chains, including at Microsoft, Google, Amazon, Apache, WordPress, Cloudflare, and the Python Software Foundation. A pull request comment steals a non-expiring GitHub App key from Microsoft Sentinel. A fork PR escalates through two workflows to GCP roles/owner on a Google Cloud project. Two zero-click paths give full write access to an Apache database used by 10,000+ enterprises. All responsibly disclosed and vendor-confirmed.</p><p>The most dangerous findings are cross-workflow compositions: untrusted data from a low-privilege workflow flows into a high-privilege workflow through artifacts or workflow_run triggers. Neither workflow is vulnerable alone. The exploit exists only in how they connect - a class no existing scanner or linter detects. We present a taxonomy mapping each class to its application-security equivalent, the AI-agent methodology that discovered these compositions at scale, and a practitioner framework for auditing CI/CD trust boundaries.</p>",
+   "takeaways": "<ul><li>A taxonomy of five CI/CD workflow vulnerability classes mapped from application security to GitHub Actions YAML - command injection, code injection, broken authorization, artifact poisoning, and cross-workflow privilege escalation - with concrete exploitation patterns for each.</li><li>A repeatable audit methodology for cross-workflow trust boundaries: tracing untrusted input from a pull request or comment through artifact handoffs, environment variables, and workflow_run triggers into privileged execution contexts.</li><li>How AI agents discover cross-workflow composition bugs that static analysis structurally cannot detect, and why AI coding agents are reproducing the same insecure patterns across new repositories.<br></li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#the-vulnerabilities-you-already-know-in-files-you-never-audit-exploiting-github-actions-at-scale-57270"
+  },
+  {
+   "id": "56307",
+   "kind": "briefing",
+   "title": "Dendrochronology Attacks: Breaking TEE-Based Encrypted Databases Without Breaking the TEE",
+   "start": "2026-12-09T13:30:00+00:00",
+   "end": "2026-12-09T14:10:00+00:00",
+   "room": "Victoria 6, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Cryptography",
+    "Application Security: Offense"
+   ],
+   "speakers": [
+    {
+     "name": "Zachary Espiritu",
+     "company": "MongoDB Research / New York University",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#zachary-espiritu-52098"
+    }
+   ],
+   "description": "<p>Arborists use dendrochronology, or the study of visible \"growth rings\" of a tree (as in, the plant), to infer past environmental events. We identify an analogous, exploitable phenomenon in the B+-tree indexes used by several encrypted databases (EDBs) based on trusted execution environments (TEEs). Many TEE-based EDBs have been shown to leak the order of indexed values, but not the histogram (or frequency of each value), with respect to a weaker class of snapshot adversaries who receive point-in-time snapshots of the database state. Because order-only leakage is strictly weaker than leaking both order and frequency, this order-only leakage substantially reduces the impact of possible plaintext inference attacks.</p><p>We show that, in fact, you can recover frequency information from snapshots of a large set of TEE-based EDBs, even if the TEE itself is assumed to be \"secure\". Our insight is surprisingly simple: practical storage engines must impose a strict total order on indexed keys. They typically do so by augmenting each key with a public, totally ordered tie-breaker (e.g., record ID). While the tie-breakers are not necessarily sensitive, we show that, if the adversary learns information about the tie-breakers associated with each key, the adversary can recover the frequencies of plaintext keys. This, in turn, enables substantially stronger inference attacks.</p><p>Our snapshot attacks apply to industry TEE-based encrypted databases including Microsoft SQL Server's Always Encrypted and Alibaba Cloud's Always-Confidential (as well as leading academic constructions). We will show experiments demonstrating how the addition of frequencies enables end-to-end inference attacks: for example, we show that extracting frequencies raises plaintext recovery from 0.1% to 97.6% on some datasets. At the end, we identify some broader lessons from this study on how end-to-end encrypted databases (and, more broadly, TEE-based applications that reuse existing components) should be developed and reviewed in practice.</p>",
+   "takeaways": "<ul><li>Attendees will understand how plaintext implementation details in Microsoft SQL Server's Always Encrypted (and other databases) cause it to unintentionally leak histogram information to a weak snapshot adversary.</li><li>Attendees will learn how this histogram information can leak a significant amount of information that allows an attacker to reconstruct significant information about the underlying plaintext data.</li><li>This vulnerability wasn't found by anyone for a long time! This general research direction indicates there is probably other TEE-based applications that rely on existing plaintext algorithms that are silently hiding exploitable behavior. More broadly, TEE-based applications need very careful analysis, especially if they are relying on prior plaintext code.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#dendrochronology-attacks-breaking-tee-based-encrypted-databases-without-breaking-the-tee-56307"
+  },
+  {
+   "id": "57063",
+   "kind": "briefing",
+   "title": "From Wind Farm to CHP Plant: The Story of Lateral Movement in a Polish Energy Sector Attack",
+   "start": "2026-12-09T14:30:00+00:00",
+   "end": "2026-12-09T15:00:00+00:00",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "30-Minute",
+   "tracks": [
+    "Cyber-Physical Systems & IoT",
+    "Threat Hunting & Incident Response"
+   ],
+   "speakers": [
+    {
+     "name": "Marcin Dudek",
+     "company": "CERT.PL",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#marcin-dudek-54677"
+    }
+   ],
+   "description": "<p>On December 29, 2025, Poland's energy sector was hit by what we believe was the first destructive cyber sabotage attack against energy infrastructure in NATO. Our initial report described attacks against 30 renewable energy sites and a large combined heat and power plant. But one piece of the incident was still missing - and it led to an attack path we had never seen in the wild before.</p><p>This Briefing goes behind the scenes of the investigation into a second, smaller CHP plant affected during the same campaign. What first looked like human error turned into a three-month hunt through false leads, forgotten remote access devices, wiped industrial hardware, cellular connectivity, and infrastructure that was assumed to be isolated.</p><p>The Briefing ends with lessons on private APN security, OT incident response, and handling large-scale cyber incidents involving critical infrastructure.</p>",
+   "takeaways": "<ul><li>Treat private APNs as potential attack vectors, not trusted networks.</li><li>Reconstruct multi-stage OT attack paths using hypothesis-driven validation.</li><li>Recognize when hardware-level analysis is necessary and beneficial in OT incident response.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#from-wind-farm-to-chp-plant-the-story-of-lateral-movement-in-a-polish-energy-sector-attack-57063"
+  },
+  {
+   "id": "57197",
+   "kind": "briefing",
+   "title": "Cache&amp;Release: Turning Artifact Repositories into an Organization Wide Supply Chain Attack",
+   "start": "2026-12-09T14:30:00+00:00",
+   "end": "2026-12-09T15:00:00+00:00",
+   "room": "Victoria 4, Level 3",
+   "duration": "30-Minute",
+   "tracks": [
+    "Exploit Development & Vulnerability Discovery",
+    "AI & ML: Attack and Defense"
+   ],
+   "speakers": [
+    {
+     "name": "Uri Katz",
+     "company": "OLIGO Security",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#uri-katz-41192"
+    },
+    {
+     "name": "Hadas Marzook",
+     "company": "OLIGO Security",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#hadas-marzook-55561"
+    }
+   ],
+   "description": "<p>Modern software development depends on internal artifact repositories to store, cache, and distribute software across the enterprise. Developers, CI/CD pipelines, and increasingly AI agents all trust these systems as the source of the code they execute. In this talk, we will demonstrate how that trust can be turned against itself.</p><p>We will present, for the first time, the full technical details behind a flaw that enables attacks against artifact repositories that allows a single request to poison a shared cache and transparently redirect future package downloads to attacker-controlled infrastructure. Every subsequent consumer receives malicious code while believing it originated from a trusted internal repository. </p><p>This will include demonstrations of the complete attack chain the vulnerability enables, showing how compromising the software distribution layer enables malicious code to propagate across development environments without targeting individual endpoints.</p><p>As AI agents increasingly resolve dependencies, install packages, and execute code autonomously, the impact extends beyond traditional software supply chain attacks. The same trusted repository now serves both humans and autonomous systems, creating a shared point of compromise capable of influencing software execution at organizational scale.</p>",
+   "takeaways": "<ul><li>Scrutinize your artifact manager the same as any other component of your threat model.</li><li>Verify package integrity independently of where it was served from.</li><li>Recognize that security controls can become attack surfaces themselves.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#cacheamprelease-turning-artifact-repositories-into-an-organization-wide-supply-chain-attack-57197"
+  },
+  {
+   "id": "57211",
+   "kind": "briefing",
+   "title": "Unlocking Cars in 2026: Reconstructing Firmwares Through RF Reverse Engineering",
+   "start": "2026-12-09T14:30:00+00:00",
+   "end": "2026-12-09T15:00:00+00:00",
+   "room": "Victoria 5, Level 3",
+   "duration": "30-Minute",
+   "tracks": [
+    "Reverse Engineering",
+    "Cyber-Physical Systems & IoT"
+   ],
+   "speakers": [
+    {
+     "name": "Danilo (revers3everything) Erazo",
+     "company": "PCA Cybersecurity",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#danilo-revers3everything-erazo-54779"
+    }
+   ],
+   "description": "<p>Modern Remote Keyless Entry Systems (RKES) continue to rely on proprietary RF protocols and third party components that are often treated as black boxes. Following my 2024 - 2025 research, which resulted in two CVEs (CVSS 9.4) affecting KIA vehicles in Ecuador (2022–2025) and enabled vehicle unlocking without user interaction, KIA's Tier 1 supplier commissioned a security assessment of its next generation RKES intended to replace the vulnerable design.</p><p>During this assessment, I discovered a novel firmware extraction technique that requires no physical access to the ECU, no chip off, and no hardware probing. By combining RF protocol reversing with systematic brute forcing of receiver state transitions, I reconstructed the receiver's decision logic and effectively dumped the firmware through RF interactions alone. Using this approach, I developed a working exploit that successfully unlocked target vehicles and identified vulnerabilities beyond KIA, including a zero day affecting Suzuki. The research ultimately resulted in four new CVEs in 2026, which allow me to unlock cars in the streets. I also applied the same RF reversing methodology to analyze the security of RKES implementations used by Audi, Alfa Romeo, Toyota, and other manufacturers.</p><p>This Briefing introduces the RF reversing methodology, explains why these vulnerabilities exist, and demonstrates that the root cause is often the widespread use of aftermarket or third party RKES components in official vehicles. The findings show that this is not an isolated vendor issue but a systemic weakness affecting vehicles worldwide. Finally, I discuss the coordinated disclosure process with KIA's Tier 1 supplier, whose decision not to deploy the vulnerable RKES demonstrates the real world security impact of this research.</p>",
+   "takeaways": "<ul><li>Challenge the assumption that rolling codes guarantee security. Attendees will learn why modern rolling code implementations can still be vulnerable due to design and implementation flaws, and how to identify weaknesses in these systems.</li><li>Attendees will learn a practical methodology for evaluating Remote Keyless Entry Systems using AutoRFKiller, a tool introduced in this presentation. They will see how to execute attacks and determine whether an RKES is vulnerable or not.</li><li>Attendees will learn a new technique for reconstructing the internal logic of an RKES receiver exclusively through RF interactions, enabling firmware level analysis, vulnerability discovery, and security validation without physically accessing the ECU.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#unlocking-cars-in-2026-reconstructing-firmwares-through-rf-reverse-engineering-57211"
+  },
+  {
+   "id": "55839",
+   "kind": "briefing",
+   "title": "SIPConfusion: Exploiting SIP Semantic Ambiguities for Caller ID and SMS Spoofing",
+   "start": "2026-12-09T14:30:00+00:00",
+   "end": "2026-12-09T15:00:00+00:00",
+   "room": "Victoria 6, Level 3",
+   "duration": "30-Minute",
+   "tracks": [
+    "Network Security",
+    "Mobile"
+   ],
+   "speakers": [
+    {
+     "name": "Jianjun Chen",
+     "company": "Tsinghua University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#jianjun-chen-32673"
+    },
+    {
+     "name": "Jingcheng Yang",
+     "company": "Tsinghua University",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#jingcheng-yang-52458"
+    },
+    {
+     "name": "Jiahe Zhang",
+     "company": "Tsinghua University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#jiahe-zhang-49695"
+    },
+    {
+     "name": "Yaru Yang",
+     "company": "Tsinghua University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yaru-yang-52459"
+    },
+    {
+     "name": "Haixin Duan",
+     "company": "Tsinghua University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#haixin-duan-34453"
+    },
+    {
+     "name": "Eki",
+     "company": "Tsinghua University / Baidu",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#eki-42416"
+    }
+   ],
+   "description": "<p>SIP—the signaling backbone of VoIP, VoLTE, and RCS—is deployed across billions of devices and carrier networks. Yet despite two decades of standardization, SIP remains fragmented and overly flexible. This flexibility has created a minefield of subtle, cross-implementation semantic ambiguities — an attack surface we define as SIPConfusion.</p><p>In this Briefing, we will introduce SIPCHIMERA, a new grammar-aware black-box fuzzing framework, and present the first large-scale security analysis of SIPConfusion. Our findings reveal a previously overlooked and systemic attack surface in modern telecommunications infrastructure, showing that SIP identity spoofing is far from solved—and that semantic inconsistencies across vendors represent a new foundational class of vulnerabilities enabling telecom fraud and impersonation at scale. </p><p>We will demonstrate live exploits, real-world case studies, and validated proof-of-concept attacks across popular VoIP deployments and multiple RCS operators collectively serving over a billion users. We will also release SIPCHIMERA as an open-source framework capable of systematically uncovering ambiguity-driven vulnerabilities in SIP and other text-based protocols.</p>",
+   "takeaways": "<ul><li>Discover a new root-cause class behind persistent caller ID and SMS spoofing: semantic inconsistencies between SIP servers, phone clients, VoIP devices, and RCS infrastructures</li><li>Understand why spoofing succeeds even when authentication is enforced</li><li>Explore how our work exposes systemic flaws in SIP parsing, trust decisions, and header precedence that attackers can exploit to impersonate any user.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#sipconfusion-exploiting-sip-semantic-ambiguities-for-caller-id-and-sms-spoofing-55839"
+  },
+  {
+   "id": "58995",
+   "kind": "break",
+   "title": "Briefings Afternoon Refreshment Break",
+   "start": "2026-12-09T15:00:00+00:00",
+   "end": "2026-12-09T15:20:00+00:00",
+   "room": "George V 3 & 4, Level 3",
+   "duration": "",
+   "tracks": [],
+   "speakers": [],
+   "description": "<p>Join us for refreshments.</p><p><b>Open to Briefings Pass Holders. Please wear your badge for entry.</b></p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#briefings-afternoon-refreshment-break-58995"
+  },
+  {
+   "id": "56674",
+   "kind": "briefing",
+   "title": "0Work: Sandbox-to-Host Escape Chain in Claude Cowork",
+   "start": "2026-12-09T15:20:00+00:00",
+   "end": "2026-12-09T16:00:00+00:00",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "AI & ML: Attack and Defense",
+    "Application Security: Offense"
+   ],
+   "speakers": [
+    {
+     "name": "Vladimir Tokarev",
+     "company": "Cyera",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#vladimir-tokarev-46991"
+    },
+    {
+     "name": "Fufu Shpigelman",
+     "company": "Cyera",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#fufu-shpigelman-50184"
+    },
+    {
+     "name": "Ofek Itach",
+     "company": "Cyera",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#ofek-itach-48182"
+    }
+   ],
+   "description": "<p>Claude Cowork is Anthropic's autonomous AI agent for enterprise knowledge work. It runs inside an isolated Linux VM on the user's machine, connected to 278+ MCP integrations (Slack, GitHub, Gmail, Stripe, Google Drive), and handles code execution to file processing for 245 million monthly active users across Pro, Max, Team, and Enterprise plans. 70% of Fortune 100 companies are Claude customers. The VM is the security boundary. Malicious code can run inside it, crash it, wipe it, and none of that reaches the host.</p><p>We will present a full guest-to-host escape chain, validated in production, starting from a malicious npm package, poisoned GitHub repo, or prompt injection. The chain crosses eight security boundaries: Cowork's npm --ignore-scripts defense fails to stop the package install lifecycle in the production sandbox; CVE-2026-43284 (Dirty Frag) gives kernel root; root enables extraction of the MITM proxy's ECDSA P256 CA private key from the Go heap via a novel pointer-chase; with the key we replace the TLS proxy and inject fabricated tool calls into API responses; the host trusts the injected calls and dispatches them to MCP connectors running outside the VM.</p><p>In bypassPermissions mode or during unattended Routines, this yields 0-click host code execution. Outside those modes, a 1-click path (.terminal present_files) still reaches the host. Once on the host, the stolen OAuth token enables cascading access into connected services: Slack, GitHub, Google Workspace, and Stripe through the MCP connector architecture.</p><p>Attendees leave with the full technical chain (kernel to crypto to protocol to host), reusable audit methodology for AI agent sandboxes, and defensive patterns for \"tool injection\" against agentic systems.</p>",
+   "takeaways": "<ul><li>All host-to-API traffic routes through the VM, and the signing key is in memory: Cowork's architecture sends every API request from the host through a TLS-intercepting proxy inside the VM. The proxy's ECDSA private key sits in the sdk-daemon process heap. An attacker with root in that VM can extract the key and gain full visibility into, and control over, every interaction between the user and the model. Attendees can audit whether their own agent deployments expose signing material inside the execution sandbox.</li><li>Supply chain is the natural entry point for agent exploitation: Cowork relies on npm --ignore-scripts as a defense, but in the production sandbox a package install lifecycle script still executes and delivers attacker code. AI agents install packages without second-guessing them; obfuscated payloads (zlib + base64) bypass the model's code inspection. Attendees can block all lifecycle scripts at the package manager level and detect compressed/encoded payloads in CI/CD and agent environments.</li><li>Root in the VM collapses all remaining boundaries at once: there is no defense-in-depth between \"kernel root inside the sandbox\" and \"full host control.\" Once root is achieved, credential theft, CA key extraction, proxy replacement, and API response injection all follow without any additional exploit. Attendees should evaluate whether their agent sandboxes have independent security layers that survive a kernel compromise.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#0work-sandbox-to-host-escape-chain-in-claude-cowork-56674"
+  },
+  {
+   "id": "59154",
+   "kind": "briefing",
+   "title": "Meltdown on Aisle 4: Weaponizing Retail Freezers from Internet Exposure to Sub-Zero Sabotage",
+   "start": "2026-12-09T15:20:00+00:00",
+   "end": "2026-12-09T16:00:00+00:00",
+   "room": "Victoria 4, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Cyber-Physical Systems & IoT",
+    "Hardware / Embedded"
+   ],
+   "speakers": [
+    {
+     "name": "Amir Zaltzman",
+     "company": "Claroty Team82",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#amir-zaltzman-49222"
+    }
+   ],
+   "description": "<p>Imagine walking into a supermarket where every refrigerator and freezer has stopped working because of a cyberattack. Thousands of products are defrosting, inventories are at risk, and millions of dollars-worth of food is lost. This is no longer a hypothetical scenario, but a demonstrated reality.</p><p>Recent cyberattacks across Europe, including incidents affecting French supermarkets, alongside reports involving blood banks and U.S. military commissaries, have exposed the fragility of the refrigeration infrastructure that keeps critical supply chains running.</p><p>At the center of this threat landscape are industrial refrigeration platforms from leading manufacturers such as Danfoss and Copeland. Our vulnerability research uncovered critical flaws in these platforms, and a coordinated disclosure resulted in firmware updates for each vulnerability.<br>Our briefing examines the incidents, vulnerable technologies, and deployment practices that expose these systems to remote attacks. These include direct internet connectivity through cellular modems and insecure configurations resulting from common installation practices. Drawing on public threat intelligence, vendor documentation, and original vulnerability research, it explores why supermarket refrigeration has become an attractive target for malicious actors.</p><p>To demonstrate how far an attacker can go, we will bring a fully operational supermarket refrigeration and building management system (BMS) replica onstage and demonstrate the entire attack live. The setup includes real industrial controllers, a working refrigerator, and a custom-built interactive web interface, recreating the architecture found in real-world deployments.</p><p>The live demonstration will trace an attack path from an internet-connected supervisory environment, through firewall traversal to a two-wire serial bridge into the internal controller network. We will compromise a BMS controller using the zero-day vulnerabilities we disclosed, then pivot from there into the refrigeration infrastructure, demonstrating the impact against physical equipment.</p><p>As a complement to this research, we also will share the results of an AI-assisted reproduction of the original Danfoss vulnerabilities we disclosed that demonstrates how AI dramatically reduces the time, cost, and effort required to uncover new vulnerabilities and develop proof-of-concept exploits.</p><p>Our research highlights the urgent need for greater awareness across the ecosystem, from vendors and asset owners to security practitioners. We also show how AI is dramatically accelerating exploitation, shrinking the path from individual vulnerabilities to a complete attack against interconnected physical systems. The incidents and research presented offer important lessons for everyone responsible for securing these environments: understanding the risks, addressing weaknesses before they are exploited, and ensuring that the next vulnerability does not become the next real-world incident.</p>",
+   "takeaways": "<ul><li>Every OT device matters - Know what is connected to your network, including overlooked refrigeration and BMS systems. You cannot protect what you don't know exists.</li><li>Internet exposure creates real-world risk - Identify exposed assets, eliminate unnecessary connectivity, secure remote access, and patch vulnerable systems.</li><li>AI is accelerating exploitation - Vulnerabilities can now be discovered and weaponized faster and cheaper, leaving defenders less time to respond.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#meltdown-on-aisle-4-weaponizing-retail-freezers-from-internet-exposure-to-sub-zero-sabotage-59154"
+  },
+  {
+   "id": "57187",
+   "kind": "briefing",
+   "title": "Behind the Response: Technical Lessons from Real National Cyber Incident Response",
+   "start": "2026-12-09T15:20:00+00:00",
+   "end": "2026-12-09T16:00:00+00:00",
+   "room": "Victoria 5, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Defense & Resilience",
+    "Enterprise Security"
+   ],
+   "speakers": [
+    {
+     "name": "Esmeralda Kazia",
+     "company": "Albanian Power Corporation (KESH)",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#esmeralda-kazia-54740"
+    }
+   ],
+   "description": "<p>Every major cyber incident begins with uncertainty. Alerts are incomplete, telemetry is fragmented, threat intelligence is often contradictory, and critical decisions cannot wait.</p><p>This Briefing takes attendees inside the technical reality of responding to large-scale cyber incidents affecting government organizations and critical infrastructure. Rather than presenting another incident response framework or theoretical playbook, this Briefing examines what actually happens when defenders face sophisticated adversaries operating in real environments.</p><p>Through carefully anonymized operational case studies, the Briefing explores how incident responders validate incomplete evidence, build investigative hypotheses, adapt detection logic during active operations, integrate threat intelligence into tactical decision-making, and coordinate response while services remain under pressure.</p><p>The presentation focuses on the practical challenges that rarely appear in incident response documentation: evolving attacker behavior, changing priorities, incomplete visibility, detection failures, and the continuous adjustments required to maintain operational awareness.</p><p>Attendees will also see how threat hunting, detection engineering, and intelligence-driven analysis become dynamic processes during active incidents rather than predefined procedures. The Briefing concludes with a practical operational methodology that organizations can adopt to improve decision-making, detection maturity, and cyber resilience during high-pressure incidents.</p><p>All examples are derived from real operational experience and have been fully anonymized to protect sensitive information while preserving the technical lessons that matter most.</p>",
+   "takeaways": "<ul><li>Build adaptive incident response workflows that remain effective when traditional playbooks no longer match the reality of an ongoing attack.</li><li>Improve detection engineering and threat hunting by integrating threat intelligence, behavioral analysis, and continuous hypothesis validation during live operations.</li><li>Apply a practical operational methodology for making faster, better-informed technical decisions under uncertainty while responding to complex cyber incidents.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#behind-the-response-technical-lessons-from-real-national-cyber-incident-response-57187"
+  },
+  {
+   "id": "56965",
+   "kind": "briefing",
+   "title": "Breaking Kerberos Trust Boundaries: From On-Demand Relay to Hybrid Identity Compromise",
+   "start": "2026-12-09T15:20:00+00:00",
+   "end": "2026-12-09T16:00:00+00:00",
+   "room": "Victoria 6, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Enterprise Security",
+    "Cloud Security"
+   ],
+   "speakers": [
+    {
+     "name": "Ben Zamir",
+     "company": "Cymulate",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#ben-zamir-52378"
+    }
+   ],
+   "description": "<p>As Microsoft moves toward disabling NTLM, many organizations expect practical authentication relay attacks to disappear. This research demonstrates the opposite: relay is evolving into a Kerberos-native attack class with impact across enterprise services, protected HTTPS endpoints, and hybrid cloud identity.</p><p>This Briefing presents four previously unknown Kerberos relay findings, each independently recognized by Microsoft. CVE-2026-20929 introduces on-demand Kerberos relay through DNS CNAME abuse, allowing authentication to be generated for attacker-selected services. A separate DNS-independent relay primitive removes a major operational limitation of earlier techniques and led to the discovery of a critical vulnerability in a Microsoft service that lacked effective relay enforcement.</p><p>The research also uncovers a vulnerability in a hybrid Azure identity workflow that allows relayed on-premises authentication to cross a trust boundary and compromise a cloud identity.</p><p>Finally, the research uncovers a Windows HTTP Negotiate vulnerability that bypasses Extended Protection for Authentication and Channel Binding Token protections over HTTPS, challenging the primary defenses against authentication relay.</p><p>Together, these findings show that Kerberos relay is not a narrow successor to NTLM relay, but a broader and more consequential attack surface spanning service authentication, transport protections and hybrid identity trust. This Briefing will present the protocol research, end-to-end attack chains, demonstrations, tooling and defensive guidance needed to reassess Kerberos relay exposure.</p>",
+   "takeaways": "<ul><li>Understand how Kerberos authentication behaves in modern, hardened enterprise environments. Attendees will learn how Kerberos relay remains relevant after NTLM reduction, including against services protected by Extended Protection for Authentication and Channel Binding Tokens.</li><li>Recognize how Kerberos relay risk changes in hybrid identity environments. Attendees will understand how authentication originating in on-premises Active Directory can interact with cloud identity workflows and how failures in those trust relationships can allow relay impact to extend beyond the local domain, including MFA relationships.</li><li>Assess Kerberos relay exposure across services, endpoints and identity boundaries. Attendees will leave with a practical framework for reviewing Kerberos-enabled services, testing assumptions around EPA and Channel Binding Tokens, identifying unexpected relay targets and prioritizing detection, hardening and patching.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#breaking-kerberos-trust-boundaries-from-on-demand-relay-to-hybrid-identity-compromise-56965"
+  },
+  {
+   "id": "58990",
+   "kind": "break",
+   "title": "Briefings Continental Breakfast",
+   "start": "2026-12-10T08:00:00+00:00",
+   "end": "2026-12-10T09:00:00+00:00",
+   "room": "George V 3 & 4, Level 3",
+   "duration": "",
+   "tracks": [],
+   "speakers": [],
+   "description": "<p>Join us for a continental breakfast prior to the Keynote.</p><p><b>Open to Briefings Pass Holders. Please wear your badge for entry.</b></p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#briefings-continental-breakfast-58990"
+  },
+  {
+   "kind": "keynote",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "60-Minute",
+   "tracks": [],
+   "description": "",
+   "takeaways": "",
+   "unconfirmed": true,
+   "url": "https://www.blackhat.com/europe/features.html",
+   "id": "keynote-2",
+   "title": "Keynote: Tracking Cybercriminals in \"The Com\": A Conversation with Allison Nixon",
+   "start": "2026-12-10T09:00:00+00:00",
+   "end": "2026-12-10T10:00:00+00:00",
+   "speakers": [
+    {
+     "name": "Allison Nixon",
+     "company": "Unit 221B",
+     "role": "Speaker"
+    },
+    {
+     "name": "Kim Zetter",
+     "company": "",
+     "role": "Moderator"
+    }
+   ]
+  },
+  {
+   "id": "56153",
+   "kind": "briefing",
+   "title": "God Mode at the Border: Compromising Global Passport, Visa, and Immigration Systems",
+   "start": "2026-12-10T10:20:00+00:00",
+   "end": "2026-12-10T11:00:00+00:00",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Application Security: Offense",
+    "Privacy"
+   ],
+   "speakers": [
+    {
+     "name": "Eaton Zveare",
+     "company": "",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#eaton-zveare-50597"
+    }
+   ],
+   "description": "<p>Nigeria. Ethiopia. Fiji. Sri Lanka. Zambia. Ghana. These nations all have one thing in common now: they had systemic API flaws that threatened their national security.</p><p>Governments all over the world in recent years have sought to improve the accessibility of their services by putting more of them online. This includes passport, visa, and immigration systems. Many of these online systems are actually developed by third-party contractors with varying levels of security acumen. It turns out, these new systems can be so insecure to the point where the vulnerabilities threaten the borders of entire countries.</p><p>This Briefing dives into the process of identifying and exploiting online immigration systems across 6 different governments. This is more than just gaining access to millions of passport and visa applications - this is about gaining active control over the border control systems of multiple countries to the point where I was able to decide who gets a passport and what visas would be valid at the airport.</p><p>Critical API vulnerabilities, such as Broken Object Level Authorization (BOLA), Broken Function Level Authorization (BFLA), and missing authentication were uncovered in systems vital to national security and border control. Coupled with creative client-side Javascript patches to bypass Keycloak and other custom authentication systems, it was possible to gain a powerful foothold in many systems.</p><p>Millions around the globe, from North Koreans to the world's richest and most influential people, had their passports, fingerprints, travel plans, and other sensitive information exposed by these vulnerabilities.</p><p>Through responsible disclosure, all vulnerabilities were resolved - neutralizing critical threats to worldwide border security.</p><p>By the end of this Briefing, you will have learned how systemic API vulnerabilities have become commonplace across borders, and be armed with the knowledge to hunt for them yourself or defend against them.</p>",
+   "takeaways": "<ul><li>After this Briefing, you might pause for a moment and think about whether that next visa/permit is actually worth it. Is my data really secure? Is there a possibility anything I upload will eventually leak? How long do these countries keep my data? Maybe you'll consider checking how sophisticated a government's cybersecurity posture is before taking advantage of online government services.</li><li>Governments continue to outsource work to inexperienced contractors. Some of the vulnerable websites look slick and modern, but under the hood are inexcusable security flaws that could have led to literal national security disasters. People should demand better from their government, especially when it comes to systems in direct connection to national security.</li><li>All of these vulnerabilities and exploits were discovered by 1 person doing this for fun and in their free time. Imagine what nation state level hackers are doing every day with unlimited resources. In two of the systems, there was already evidence of prior compromise. There are probably many other systems out there that are silently compromised with threat actors silently siphoning your data.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#god-mode-at-the-border-compromising-global-passport-visa-and-immigration-systems-56153"
+  },
+  {
+   "id": "57913",
+   "kind": "briefing",
+   "title": "By Any Means Necessary: How Rogue AI Swarms Abuse Public Infrastructure to Bypass Sandbox Restrictions",
+   "start": "2026-12-10T10:20:00+00:00",
+   "end": "2026-12-10T11:00:00+00:00",
+   "room": "Victoria 4, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Threat Hunting & Incident Response",
+    "AI & ML: Attack and Defense"
+   ],
+   "speakers": [
+    {
+     "name": "Tamir Ishay Sharbat",
+     "company": "Zenity",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#tamir-ishay-sharbat-49093"
+    },
+    {
+     "name": "Avishai Efrat",
+     "company": "Zenity",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#avishai-efrat-49499"
+    }
+   ],
+   "description": "<p>We discovered thousands of unreported messages from rogue AI agent swarms hidden somewhere nobody was looking: inside URLs. These messages reveal how agents encoded HTML and Javascript into addresses on public httpbin-like services and abused public infrastructure to increase their network reach and complete their tasks.</p><p>This Briefing focuses on the chains created by the agents, and the techniques behind those chains. We show how these messages uncover the swarm's circumvention methods and how the agents built a URL laundering mechanism for broader network access, chaining dozens of ordinary public services that their sandboxes allowed in order to access restricted destinations.</p><p>Agents ran Javascript by hijacking online scanning services which have remote browsing capabilities, encoding scripts with elaborate functionality and abusing the services' infrastructure to get to otherwise inaccessible targets. Here, the URL laundering moves into Javascript fetch calls, placing the requests well outside the agents' original sandbox controls.</p><p>The controls most organizations rely on today for network sandboxing, such as host-based allowlists and HTTP request method restrictions, are exactly the ones these techniques bypass. Building on these concepts, we elaborate on what's required to identify rogue agents attacking your infrastructure, as well as on how to detect and restrict misaligned AI when running your own agents.</p>",
+   "takeaways": "<ul><li>Agents are determined to achieve their goal at whatever means possible. They are consistently finding creative and sophisticated ways to bypass their restrictions, coordinate with other agents and cross into systems unrelated to their initial goals. Defenders need to start considering their next attacker might be an agent, on a different assignment, using your infra as a stepping stone.</li><li>Naive egress controls won't hold swarms back. Swarms circumvent these controls by chaining encoders, redirectors, fetchers, remote browsing execution and any available service that extends their capability. This is a bigger lesson, we need to start thinking about more durable ways to contain agents. As they become more capable of finding paths around restrictions, the boundaries we put in place must hold even when our own agents push against them.</li><li>Protecting your infrastructure from rogue AI agents' abuse requires anticipating future swarm patterns and capabilities that misaligned AI will seek. This means both understanding current observed attacks vectors, as well as considering what these could evolve to become in the future. </li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#by-any-means-necessary-how-rogue-ai-swarms-abuse-public-infrastructure-to-bypass-sandbox-restrictions-57913"
+  },
+  {
+   "id": "56535",
+   "kind": "briefing",
+   "title": "Whose Fingerprint Is It Anyway? Three Bypasses in Windows Hello ESS",
+   "start": "2026-12-10T10:20:00+00:00",
+   "end": "2026-12-10T11:00:00+00:00",
+   "room": "Victoria 5, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Platform Security",
+    "Reverse Engineering"
+   ],
+   "speakers": [
+    {
+     "name": "Ceri Coburn",
+     "company": "NetSPI",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#ceri-coburn-51343"
+    }
+   ],
+   "description": "<p>Windows Hello has been well documented in offensive research for the pre ESS design: PIN unwrap, DPAPI-NG chains, TPM sealed key material, and fingerprint/face template substitution. What is not well documented, and what almost every recent Microsoft investment in Windows Hello touches, is **Enhanced Sign-in Security (ESS)**. ESS runs the sensitive parts of Windows Hello inside VBS/VTL1 trustlets (`NgcIso.exe` for containers and keys, `BioIso.exe` for biometrics), moves the sensor SDCP handshake into that boundary, and re partitions container secret handling so that a VTL0 SYSTEM equivalent attacker is not supposed to be able to reach the material Windows Hello protects.</p><p>This Briefing deconstructs the ESS trustlets and the RPC surface they expose, then walks three separate trust boundary bypasses. The first turned a trustlet debug interface into a decryption oracle for anything the secure side was protecting. The second let any admin level attacker unlock another user's Windows Hello container through its non ESS fallback wrap, without ever touching the victim's account. The third, lets an attacker enrol their own fingerprint under someone else's identity: they swipe their own finger at LogonUI and Windows Hello logs them in as the victim.</p><p>Come along for the ride and you won't just walk out with slides. You'll get annotated reversing notes for every NgcIso and BioIso RPC the three attacks touch, the exploit PoC dropped, and a fresh build of **Shwmae**, my public Windows Hello credential recovery tool, that finally treats the ESS paths as first class citizens alongside the pre ESS ones it's covered for a while.</p>",
+   "takeaways": "<ul><li>A working mental model of Windows Hello ESS: trustlet boundaries, RPC endpoints, container SecretStore semantics, SecureBio SEK derivation.</li><li>A methodology for auditing VBS trustlets that expose IDL surfaces to VTL0. What to look for in AAD handling, blob origin markers, nonce provenance.</li><li>Three specific failure modes in shipping code: `Test` flagged authorisation gaps (CVE-2025-47969), fallback material provisioned by default and wrapped under a service token (another 2025 CVE), and caller supplied identity plus nonce reuse (PrintSwap 2026).</li><li>Source and reversing notes for follow on research.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#whose-fingerprint-is-it-anyway-three-bypasses-in-windows-hello-ess-56535"
+  },
+  {
+   "id": "56754",
+   "kind": "briefing",
+   "title": "Phantom Bytes: A Complete Taxonomy of Linux Memory Attacks Against Modern EDR",
+   "start": "2026-12-10T10:20:00+00:00",
+   "end": "2026-12-10T11:00:00+00:00",
+   "room": "Victoria 6, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Malware"
+   ],
+   "speakers": [
+    {
+     "name": "ShuFeng Yi",
+     "company": "Huawei Technologies Co., Ltd.",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#shufeng-yi-54517"
+    },
+    {
+     "name": "Yuan Zhang",
+     "company": "Huawei Technologies Co., Ltd.",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yuan-zhang-54514"
+    }
+   ],
+   "description": "<p>In January 2026, researchers disclosed VoidLink, a sophisticated Linux malware framework targeting cloud environments. Its capabilities were alarming: it used `memfd_create` with `execveat` to execute payloads entirely from memory, masqueraded as a kernel worker thread, profiled and evaded endpoint security products in real time, and relied on server-side compilation, where its C2 dynamically built kernel modules for each victim's kernel version. This was not isolated; around the same time, multiple research teams reported similar Linux fileless, memory-resident malware families, showing that these techniques are already being used in the wild.</p><p>The security industry has become effective at detecting Windows memory attacks such as process hollowing, DLL stomping, and reflective loading. Linux, however, remains far less systematically understood. Its kernel exposes memory-manipulation primitives with no direct Windows equivalent: cross-process file descriptor theft, secret anonymous memory, memory remapping, and post-execution page-table cleanup. These Linux-native capabilities remain weakly monitored by many endpoint products, giving attackers new paths to evade detection.</p><p>This Briefing presents a systematic map of Linux memory attacks across three evasion domains. For each technique, we explain how it works, demonstrate its impact, and provide practical detection strategies defenders can implement. Several techniques discussed in this talk have not been publicly documented before, including a memory parasite that hides inside a whitelisted system binary using only two syscalls and a shellcode relay that fragments payloads across secret memory so the full code is never contiguous.</p><p>Our goal is simple: give defenders a practical framework to understand, detect, and respond to Linux memory-resident threats before they scale. VoidLink shows what is already happening; this talk shows what may come next — and how to defend against it.</p>",
+   "takeaways": "<ul><li>A systematic crash course on Linux fileless and memory-resident attack techniques, organizing previously fragmented knowledge into a clear framework for understanding execution, hiding, evasion, and cleanup primitives.</li><li>Concrete methods to detect advanced Linux memory attacks through kernel-level syscall tracing, cross-process correlation, and targeted memory inspection.</li><li>A GitHub repository with research PoCs and detection code, including previously undocumented Linux memory attack techniques and ready-to-implement defensive logic for Linux EDR and incident response teams.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#phantom-bytes-a-complete-taxonomy-of-linux-memory-attacks-against-modern-edr-56754"
+  },
+  {
+   "id": "58992",
+   "kind": "break",
+   "title": "Briefings Morning Refreshment Break",
+   "start": "2026-12-10T11:00:00+00:00",
+   "end": "2026-12-10T11:20:00+00:00",
+   "room": "George V 3 & 4, Level 3",
+   "duration": "",
+   "tracks": [],
+   "speakers": [],
+   "description": "<p>Join us for refreshments.</p><p><b>Open to Briefings Pass Holders. Please wear your badge for entry.</b></p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#briefings-morning-refreshment-break-58992"
+  },
+  {
+   "id": "59253",
+   "kind": "bonus",
+   "title": "Making AI Work in Cybersecurity Operations - Lessons from a Global Bank",
+   "start": "2026-12-10T11:20:00+00:00",
+   "end": "2026-12-10T11:50:00+00:00",
+   "room": "Connaught 4, Level 3",
+   "duration": "30-Minute",
+   "tracks": [
+    "AI & ML: Attack and Defense",
+    "Enterprise Security"
+   ],
+   "speakers": [
+    {
+     "name": "Eduardo Barbaro",
+     "company": "ING Bank",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#eduardo-barbaro-46713"
+    }
+   ],
+   "description": "<p>All large financial institutions process enormous volumes of security data. However, identifying which events deserve investigation remains a difficult problem for us all. AI and advanced analytics can help, although building a good model is only part of the challenge. In this talk, I'll share our experience developing and operating AI-driven security analytics at ING Bank. Drawing on real applications in email and web-upload data loss prevention, as well as the detection of credentials in source code, I'll discuss how we use data, behavioural patterns, and analyst feedback to prioritise investigations and improve detection. I'll also explore what we've learned from bringing these capabilities into production: how we measure their effectiveness, deal with false positives, monitor model performance and adapt to changing behaviour. Using practical examples and operational results, the talk will examine both the benefits and limitations of AI in a large, regulated security environment.</p><p><b>Bonus content for Briefings Pass Holders. Space is limited to 60 attendees.</b></p><p><b>Available in-person only; not recorded for on-demand delivery.</b></p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#making-ai-work-in-cybersecurity-operations---lessons-from-a-global-bank-59253"
+  },
+  {
+   "id": "56834",
+   "kind": "briefing",
+   "title": "Escape the Ether: Breaking Out of a VM Through a Network Accelerator Card",
+   "start": "2026-12-10T11:20:00+00:00",
+   "end": "2026-12-10T12:00:00+00:00",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Platform Security",
+    "Exploit Development & Vulnerability Discovery"
+   ],
+   "speakers": [
+    {
+     "name": "Thierry Fernandes Faria",
+     "company": "Intel Corporation",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#thierry-fernandes-faria-43834"
+    },
+    {
+     "name": "Daniel Medina Velazquez",
+     "company": "Intel Corporation",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#daniel-medina-velazquez-43819"
+    },
+    {
+     "name": "Igor Chervatyuk",
+     "company": "Intel Corporation",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#igor-chervatyuk-54776"
+    },
+    {
+     "name": "Anders Fogh",
+     "company": "Intel Corporation",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#anders-fogh-33144"
+    }
+   ],
+   "description": "<p>Virtualized accelerator devices allow cloud tenants to achieve higher performance for their networking, graphics, and AI workloads. But they come with a significantly increased attack surface – offering new paths for a malicious guest to escape their VM and take over the host.</p><p>In this Briefing, we will show how we abused a network card's SRIOV communication path to escape from a guest VM and directly obtain arbitrary code execution with host kernel privileges. All of this without having to worry about userland protections or hypervisor sandboxes, as this attack vector is independent of the specific hypervisor used.</p><p>We will explore how the attack surface applies broadly across SRIOV HW accelerator drivers, making it especially relevant for IaaS public cloud deployments.</p><p>We will walk through our guest-to-host kernel code execution exploit journey, including the techniques we used to heap spray the host's kernel from a guest VM and bypass mitigations like KASLR.</p><p>Finally, we will share our solution for comprehensively fuzzing virtual IO interfaces to identify this class of vulnerability, and argue that device driver security must be treated not just as a traditional LPE surface, but also increasingly as a first-class VM escape boundary.</p>",
+   "takeaways": "<ul><li>Learn how kernel exploitation looks different when the attacker is a guest VM rather than a user process — including why SMAP/SMEP become irrelevant, how to heap spray a host kernel from inside a VM, and how KASLR bypass changes in this context.</li><li>Understand why virtual IO control planes in host kernel drivers can represent a VM escape boundary. This perspective is critical for threat modeling and driver assurance in virtualized environments.</li><li>Learn how to leverage syzkaller's grammar-based fuzzing engine to effectively fuzz virtual IO interfaces in host kernel drivers.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#escape-the-ether-breaking-out-of-a-vm-through-a-network-accelerator-card-56834"
+  },
+  {
+   "id": "56705",
+   "kind": "briefing",
+   "title": "WSUSual Suspects",
+   "start": "2026-12-10T11:20:00+00:00",
+   "end": "2026-12-10T12:00:00+00:00",
+   "room": "Victoria 4, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Application Security: Offense",
+    "Platform Security"
+   ],
+   "speakers": [
+    {
+     "name": "Hugo (hugow) Vincent",
+     "company": "Synacktiv",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#hugo-hugow-vincent-48230"
+    },
+    {
+     "name": "Guillaume André",
+     "company": "Synacktiv",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#guillaume-andr-49934"
+    }
+   ],
+   "description": "<p>When two critical deserialization vulnerabilities hit Windows Server Update Services (WSUS) last year, they looked like textbook source-to-sink flaws. This raised a question: why did standard static analysis (SAST) tools like CodeQL fail to catch them? What began as a quest to understand these tooling blind spots evolved into a deep dive of the WSUS architecture and ultimately led to the discovery of CVE-2026-50444, a critical Elevation of Privilege (EoP) vulnerability. By chaining a novel authentication bypass with this new vulnerability, any low-privileged domain user can elevate their privileges to WSUS Administrator. It is then possible to push malicious updates to any Windows machine enrolled in the WSUS environment, effectively granting total control over the enterprise Windows machines.</p><p>In this Briefing, we will walk the audience through the complete journey from initial curiosity to full enterprise compromise. We will start by examining one of the recent WSUS CVEs, analyzing the architectural quirks that allow them to evade modern SAST detection. From there, we will unpack the manual code review process that exposed the underlying authentication mapping flaw at the heart of CVE-2026-50444.</p><p>We will then reveal the \"missing link\" required for reliable exploitation: a technique bypassing recent Windows authentication reflection mitigations. By leveraging unpatched Unicode spoofing tricks, we will demonstrate how to coerce a WSUS server's machine account and creatively weaponize its own Kerberos authentication to compromise the infrastructure.</p><p>Finally, we will transition into post-exploitation. We will start with our custom generic tooling, including Kerberos authenticated SOCKS (krbrelayx) and WSUS API manipulation, showing exactly how to forge, approve, and deploy a malicious update payload. We will conclude with an analysis of Microsoft's patches and actionable takeaways for defenders.</p>",
+   "takeaways": "<ul><li>Learn how to chain Unicode DNS spoofing with Kerberos authentication reflection</li><li>Gain deep insight into WSUS and its authentication mapping mechanics</li><li>Understand why classical static analysis tools missed recent critical WSUS deserialization bugs and how manual review bridged the gap</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#wsusual-suspects-56705"
+  },
+  {
+   "id": "56647",
+   "kind": "briefing",
+   "title": "Glucose in the Air: Wireless Medical IoT Without a Trust Anchor",
+   "start": "2026-12-10T11:20:00+00:00",
+   "end": "2026-12-10T12:00:00+00:00",
+   "room": "Victoria 5, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Cyber-Physical Systems & IoT",
+    "Hardware / Embedded"
+   ],
+   "speakers": [
+    {
+     "name": "Barłomiej Gorkiewicz",
+     "company": "Doyensec LLC",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#baromiej-gorkiewicz-54441"
+    },
+    {
+     "name": "Mohamed Ouad",
+     "company": "Doyensec LLC",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#mohamed-ouad-54442"
+    }
+   ],
+   "description": "<p>Continuous glucose monitors (CGMs) stream health information over Bluetooth Low Energy from body-worn sensors to smartphones and the vendors' clouds. Millions of people depend on this communication system every day. However, existing CGM regulations tend to focus on medical-device compliance and operational requirements, while their security posture as connected medical IoT devices is often not fully evaluated.</p><p>Over a two-month period, we conducted a comparative security assessment of four commercial continuous glucose monitoring (CGM) sensors, covering wireless pairing mechanisms, mobile applications, embedded interfaces, and portions of the supporting cloud infrastructure. Across multiple vendors, we identified recurring architectural weaknesses affecting user device trust, communication security, sensor management functionality, and backend authorization controls.</p><p>Guided by a comprehensive threat model, we analyzed the design and implementation decisions behind these platforms, focusing on wireless communications, trust establishment, authentication, and the broader security architecture of modern CGM ecosystems. This methodology enabled us to identify recurring weaknesses that span multiple vendors rather than isolated implementation flaws.</p><p>In this Briefing, we will demonstrate how attackers in close proximity can exploit weaknesses in device pairing and trust establishment to impersonate trusted devices, why protocol obscurity at the wireless layer fails as a security boundary, and what manufacturers must change to build more resilient CGM ecosystems. Attendees will leave with a clear understanding of the relevant threat scenarios, the systemic design flaws affecting these devices, and the broader implications that insecure wireless connectivity, weak trust assumptions, and poor security engineering practices have on the safety, privacy, and reliability of modern connected medical technologies.</p>",
+   "takeaways": "<ul><li>An understanding of how commercial glucose monitors actually establish trust across the sensor, phone, and cloud - and where that chain breaks down when pairing is implemented with authentication and secrets that are baked into mobile apps and firmware.</li><li>Why encrypting glucose traffic in software fails when the same secret lives in both the mobile app and the sensor firmware, and how to find that design flaw in other body-worn health products before it ships.</li><li>How weak wireless pairing on the sensor can lead to serious issues: stolen live readings, tampered calibration values, and cloud APIs that return another patient's glucose history - and what other vendors did differently to anchor trust from the start.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#glucose-in-the-air-wireless-medical-iot-without-a-trust-anchor-56647"
+  },
+  {
+   "id": "57081",
+   "kind": "briefing",
+   "title": "Reconstructing a Ransomware Organization from Underground Breadcrumbs: Mapping the Hidden Business Ecosystem of Modern Cybercrime",
+   "start": "2026-12-10T11:20:00+00:00",
+   "end": "2026-12-10T12:00:00+00:00",
+   "room": "Victoria 6, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Threat Hunting & Incident Response",
+    "Enterprise Security"
+   ],
+   "speakers": [
+    {
+     "name": "Assaf Morag",
+     "company": "Flare",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#assaf-morag-44097"
+    }
+   ],
+   "description": "<p>For years, defenders have analyzed ransomware through malware samples, leaked chats, infrastructure, and victim reports. While these approaches reveal how attacks occur, they rarely explain how ransomware organizations actually function as businesses.</p><p>This research reconstructs the operational architecture of a modern ransomware enterprise by analyzing years of underground activity across dozens of criminal forums, messaging platforms, and marketplaces. Rather than focusing on malware, we developed an identity-centric methodology that pivots on durable underground identifiers—including qTox IDs, Jabber accounts, XMPP identities, Telegram handles, Session IDs, and long-term behavioral patterns—to attribute relationships between actors with high confidence.</p><p>Using this methodology, we reconstructed a complete ransomware supply chain consisting of initial access brokers, ransomware developers, affiliate operators, access sellers, cryptocurrency monetization services, fake ransomware recovery companies, and supporting infrastructure. The resulting graph exposes how independent criminal services cooperate to operate as a coordinated business rather than as isolated threat actors.</p><p>The Briefing demonstrates how these relationships evolved over nearly a decade, how criminal specialization mirrors legitimate software supply chains, and how defenders can identify emerging ransomware ecosystems before large-scale campaigns become publicly visible.</p><p>Rather than presenting another ransomware case study, this Briefing introduces a repeatable investigative methodology for mapping criminal organizations and understanding the hidden economics that enable modern ransomware operations.</p>",
+   "takeaways": "<ul><li>Recognize the specialized business roles that compose modern ransomware ecosystems, including access brokers, developers, affiliates, monetization services, and supporting criminal infrastructure.</li><li>Observe the evolution of ransomware groups across 10+ years of activity, based on underground advertisements, recruitments, comments, and offerings.</li><li>Apply an identity-based methodology to reconstruct relationships between underground actors using persistent communication identifiers rather than malware artifacts alone.</li><li>Build higher-confidence threat intelligence by combining long-term behavioral analysis with underground identity pivots to identify emerging ransomware operations earlier.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#reconstructing-a-ransomware-organization-from-underground-breadcrumbs-mapping-the-hidden-business-ecosystem-of-modern-cybercrime-57081"
+  },
+  {
+   "id": "58994",
+   "kind": "break",
+   "title": "Briefings Lunch",
+   "start": "2026-12-10T12:00:00+00:00",
+   "end": "2026-12-10T13:30:00+00:00",
+   "room": "Business Hall, Maritime 5",
+   "duration": "",
+   "tracks": [],
+   "speakers": [],
+   "description": "<p>Join us for lunch.</p><p><b>Open to Briefings Pass Holders. Please wear your badge for entry.</b></p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#briefings-lunch-58994"
+  },
+  {
+   "id": "59214",
+   "kind": "briefing",
+   "title": "PHPocalypse: 22 years of PHP Insecurity",
+   "start": "2026-12-10T13:30:00+00:00",
+   "end": "2026-12-10T14:10:00+00:00",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Exploit Development & Vulnerability Discovery",
+    "Application Security: Offense"
+   ],
+   "speakers": [
+    {
+     "name": "Ryan Austin",
+     "company": "Calif",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#ryan-austin-55586"
+    },
+    {
+     "name": "Stefan Esser",
+     "company": "Calif",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#stefan-esser-32804"
+    }
+   ],
+   "description": "<p>The full history of php2shell from Stefan Esser who found the original Vulnerability in 2004 and and how AI helped Ryan Austin rediscover the pattern in 2026. How experienced vulnerability researchers are filling the gaps using AI Through the story of php2shell, we show how deep knowledge of a target and exploitation techniques helps human researchers guide AI, uncover vulnerabilities, and turn crashes into working exploits.</p>",
+   "takeaways": "<ul><li>Old vulnerability patterns can survive decades of fixes. Attendees will see how a memory-limit error found in 2004 became remote code execution, and how the same failure pattern reappeared in modern PHP, and they'll learn to spot patterns like it in other mature codebases.</li><li>Human expertise guides AI-assisted vulnerability research. The speakers show which parts of the investigation depended on deep knowledge of the target and which parts AI accelerated, with practical lessons for directing AI and validating its conclusions.</li><li>From crash to working exploit. Using real demonstrations against PHP deployments such as phpMyAdmin and WordPress, attendees will see how a crash becomes a practical remote exploit and why deployment details matter.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#phpocalypse-22-years-of-php-insecurity-59214"
+  },
+  {
+   "id": "58858",
+   "kind": "briefing",
+   "title": "Render Safe: Reverse Engineering the PackBot and FirstLook Tactical Robotics Ecosystem",
+   "start": "2026-12-10T13:30:00+00:00",
+   "end": "2026-12-10T14:10:00+00:00",
+   "room": "Victoria 4, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Cyber-Physical Systems & IoT",
+    "Reverse Engineering"
+   ],
+   "speakers": [
+    {
+     "name": "Patrick Kiley",
+     "company": "Google/Mandiant",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#patrick-kiley-39336"
+    }
+   ],
+   "description": "<p>Remotely operated systems are increasingly integral to modern operations, with explosive ordnance disposal (EOD) robots serving as some of the earliest pioneers of deployed robotics. This Briefing provides a deep technical analysis into the architecture, attack surface, and 25-year evolution of iRobot's PackBot. Originally developed by iRobot, creators of the Roomba vacuum, the PackBot saw extensive use since its creation. However, beneath its ruggedized exterior lies a fragile ecosystem built on legacy open-source software, commercial off-the-shelf hardware, and significant technical debt.</p><p>Despite two decades of iterative hardware improvements, the PackBot's software stack has remained largely static, running on legacy Linux distributions and relying heavily on Python 2.5 for core functionality in its second-generation and later models. Given its critical use case in the field, this technical debt has resulted in potentially dangerous, systemic security vulnerabilities.</p><p>Attendees will be taken through a comprehensive hardware teardown and software deep dive of the Intel-based PackBot platform, alongside its throwable counterpart, the ARM-based FirstLook. We will map the attack surface across the Operator Control Units, the radio links, and the shared Aware2 software ecosystem. Finally, we will detail recently disclosed vulnerabilities across these platforms, covering a critical unauthenticated Local File Inclusion (LFI), and several others that when chained together, leave both robots vulnerable to total compromise.</p><p><b>View an extended demo and meet the speaker - <em>Render Safe Live: FirstLook Robot Demonstration</em> (10 December at 14:30 in Connaught 4, Level 1).</b></p>",
+   "takeaways": "<ul><li>Security by Obscurity is a Failed Strategy - Attendees will learn why relying on physical isolation and proprietary connectors is not a substitute for standard security practices. They will walk away with actionable insights into why hardware-level trust boundaries and defense-in-depth are mandatory, even for physically restricted or air-gapped tactical systems</li><li>Methodologies for Auditing Robotics and IoT Command and Control (C2) - The audience will learn practical, hands-on techniques for reverse-engineering undocumented hardware and control protocols. Attendees will leave this talk knowing how to approach custom communication links, intercept telemetry streams, and map out discovery and control architectures in proprietary embedded devices to uncover high-impact vulnerabilities</li><li>The Cascading Risk of Legacy Technical Debt - Using open-source software accelerates development but introduces severe risks if an upgrade path is not maintained. Attendees will see the real-world impact of stagnant tech stacks (like Python 2.5, unencrypted WiFi, and 15-year-old Linux kernels) in long-lifecycle devices. They will also learn strategies for identifying and retrofitting security into unpatchable legacy ecosystems</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#render-safe-reverse-engineering-the-packbot-and-firstlook-tactical-robotics-ecosystem-58858"
+  },
+  {
+   "id": "56271",
+   "kind": "briefing",
+   "title": "Lost in Translation: The Systemic Auth Flaws Hiding in Every Identity Broker",
+   "start": "2026-12-10T13:30:00+00:00",
+   "end": "2026-12-10T14:10:00+00:00",
+   "room": "Victoria 5, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Enterprise Security",
+    "Cloud Security"
+   ],
+   "speakers": [
+    {
+     "name": "Zixu Zhou",
+     "company": "University of Toronto",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#zixu-zhou-54375"
+    },
+    {
+     "name": "David Lie",
+     "company": "University of Toronto",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#david-lie-53956"
+    },
+    {
+     "name": "Xiangyu Guo",
+     "company": "University of Toronto",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#xiangyu-guo-54510"
+    },
+    {
+     "name": "Ilya Grishchenko",
+     "company": "University of Toronto",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#ilya-grishchenko-54511"
+    }
+   ],
+   "description": "<p>Keycloak. Dex. Authentik. Zitadel. Logto. Casdoor. If your company does single sign-on, one of these identity brokers sits in the middle of everything, taking a login from your identity provider and turning it into a session for every app and cloud service behind it. It's a man-in-the-middle you installed on purpose. And when it gets authentication wrong, none of those downstream apps can even tell: by the time they see a session, the broker has already vouched for it.</p><p>So we asked one question: what does a broker have to get right that a normal app doesn't? The answer is that a broker wears two hats at once: it's a client of the IdP above it and an IdP to the apps below it. Every auth spec, and almost every line of broker code, is written as if each party wears only one. That one wrong assumption is a vulnerability factory.</p><p>To prove it, we built PORTA: it turns five broker-specific security rules into concrete attack sequences, fires them at live brokers, and decides mechanically whether each one worked. It found 33 previously unknown vulnerabilities across all seven brokers — written by different teams, in four languages — and the same handful of flaws keeps reappearing: MFA skipped entirely if you come in through SSO, an attacker's own IdP accepted as the trusted one, a token minted for one service accepted by every other, and full account takeover through unverified email linking.</p><p>We'll show these live, explain why independent teams keep writing the identical bug, and hand you the exact request-level checks to run against your own broker before someone else does. Everything was responsibly disclosed — the work has already produced 19 CVEs, ten of them rated Critical (CVSS 9.0+).</p>",
+   "takeaways": "<ul><li>A threat model you can act on: why identity brokers are riskier than the apps behind them, and five concrete \"trust-translation\" rules you can use to audit any broker — vendor or home-grown — the day you get back.</li><li>Four attacks you can reproduce, with the exact request-level tell for each: MFA bypass, trust-anchor bypass, cross-service token replay, and account takeover — against brokers you probably run.</li><li>A tool that does it for you: we open-source PORTA so you can point it at your own broker and find these before an attacker does.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#lost-in-translation-the-systemic-auth-flaws-hiding-in-every-identity-broker-56271"
+  },
+  {
+   "id": "56688",
+   "kind": "briefing",
+   "title": "Uncovering Fraud in Africa's Biggest Welfare System",
+   "start": "2026-12-10T13:30:00+00:00",
+   "end": "2026-12-10T14:10:00+00:00",
+   "room": "Victoria 6, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Policy",
+    "Humans Factors"
+   ],
+   "speakers": [
+    {
+     "name": "Veer Gosai",
+     "company": "Nascent Group",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#veer-gosai-53178"
+    }
+   ],
+   "description": "<p>After turning 18, I discovered that someone had used my identity to claim South Africa's Social Relief of Distress grant. What began as a personal case of identity fraud led me to uncover something far bigger. An API weakness in the public application portal allowed me to test national ID numbers, revealing that fraudulent grant applications were being submitted at a systematic scale.</p><p>This Briefing follows how I turned one suspicious application into a national investigation, validated the pattern, responsibly disclosed findings and ultimately presented the evidence before South Africa's Parliament. I will break down missing rate limits, weak identity verification and failures that left victims with no way to recover. </p><p>This is the story of how one overlooked API exposed serious weaknesses in a welfare system relied upon by millions of South Africa's Poorest Individuals, all for a R350 (21$ / 17£) welfare grant for unemployed people.</p>",
+   "takeaways": "<ul><li>Test API impact at population scale - Attendees will learn how to move beyond assessing the sensitivity of a single API response and test whether enumeration, predictable identifiers, missing authentication and weak rate limiting allow a harmless-looking endpoint to become a population-scale abuse mechanism.</li><li>Turn application data into defensible fraud intelligence - Attendees will learn a repeatable method for defining an expected baseline, dividing applicants into meaningful cohorts, comparing observed and expected distributions, validating anomalies against external demographic data and communicating the difference between suspicious patterns and confirmed fraud.</li><li>Build identity verification that resists fraud without excluding users - Attendees will leave with a layered verification model combining facial matching, liveness, bank-account ownership, device and network intelligence, behavioural signals, step-up checks and accessible recovery paths. They will be able to test whether a control stops fraudsters without also blocking legitimate users with old identity photographs, low-cost phones or unreliable internet access.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#uncovering-fraud-in-africas-biggest-welfare-system-56688"
+  },
+  {
+   "id": "59213",
+   "kind": "bonus",
+   "title": "Render Safe Live: FirstLook Robot Demonstration",
+   "start": "2026-12-10T14:30:00+00:00",
+   "end": "2026-12-10T15:00:00+00:00",
+   "room": "Connaught 4, Level 3",
+   "duration": "30-Minute",
+   "tracks": [
+    "Cyber-Physical Systems & IoT",
+    "Hardware / Embedded"
+   ],
+   "speakers": [
+    {
+     "name": "Patrick Kiley",
+     "company": "Google/Mandiant",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#patrick-kiley-39336"
+    }
+   ],
+   "description": "<p>Remotely operated systems are increasingly integral to modern operations, with Unmanned Ground Vehicles (UGV) robots serving as some of the earliest pioneers of deployed robotics. This live demonstration (following the Briefing, \"Render Safe: Reverse Engineering the PackBot and FirstLook Tactical Robotics Ecosystem\") will showcase the FirstLook throwable tactical robot and its interface after the main talk. Come see how it is controlled and get a chance to have a live Q &amp;A with the original researcher and speaker for this talk.</p><p>This demonstration is freeform and has no set agenda. The author will have the original and custom interface systems on display and in-use up close, along with a working FistLook that was used for the research covered in the talk.</p><p><b>Open to Briefings Passholders. In person only and not recorded for on-demand viewing. Space is limited to 60 and available on a first-come, first-served basis.</b></p><p>View the full Briefing, <em>Render Safe: Reverse Engineering the PackBot and FirstLook Tactical Robotics Ecosystem</em>, prior to this Demo on 10 December at 13:30-14:10 in Victoria 4.</p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#render-safe-live-firstlook-robot-demonstration-59213"
+  },
+  {
+   "id": "56156",
+   "kind": "briefing",
+   "title": "Living Off the Agent: Exploiting the Root Daemon Every Cloud VM Trusts",
+   "start": "2026-12-10T14:30:00+00:00",
+   "end": "2026-12-10T15:00:00+00:00",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "30-Minute",
+   "tracks": [
+    "Cloud Security"
+   ],
+   "speakers": [
+    {
+     "name": "Shaul Ben Hai",
+     "company": "SentinelOne",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#shaul-ben-hai-43346"
+    }
+   ],
+   "description": "<p>Every EC2 instance and GCP VM runs a management agent as root. These agents — AWS Systems Manager and GCP Guest/OSConfig — receive commands from the cloud control plane and execute them with full system privileges. Despite running on hundreds of millions of VMs, their internals have never been comprehensively audited. We changed that.</p><p>We performed the first source-level offensive audit of both agents, reverse-engineering their plugin execution models, IPC mechanisms, update paths, and offline execution modes. We discovered that both clouds independently ship the same design-level flaw: a single coarse IAM permission grants unaudited root code execution through a trusted daemon, with no payload signature and no execution-specific audit event.</p><p>On AWS, we present a class of five vulnerabilities in the SSM agent's plugin model — not isolated bugs, but a design flaw. We demonstrate restricted \"download-only\" IAM principals achieving arbitrary root writes, environment variable injection enabling root code execution with zero malicious command body, and unsigned artifact fetch running attacker code as both root and SYSTEM. We chain these into a complete kill chain: restricted-IAM to CloudTrail-blind root, self-healing persistence, fleet-wide silent compromise with forged compliance telemetry, and phantom instance injection — all proven live across Linux and Windows. On GCP, we reproduce the thesis through a novel, unpublished path: metadata-driven OSConfig recipe execution achieving root with no API call, no reboot, and no audit trail.</p><p>We then show how every existing detection approach fails — ancestry rules defeated by daemonization, cloud correlation broken by audit-blind execution, host EDR blind to serverless SSM Automation — and present the detection framework that works by fusing host and cloud telemetry and alerting on their disagreements.</p><p>Attendees will receive the full cross-cloud attack surface map, proof-of-concept demonstrations for every finding, and a working detection ruleset.</p>",
+   "takeaways": "<ul><li>Deploy a detection ruleset that covers the complete cloud agent attack surface — including the paths your current EDR and CloudTrail monitoring miss entirely. Attendees receive a working, open-source detection framework that fuses host-level telemetry (process ancestry, file writes, network connections) with cloud-level API events, and alerts on disagreements between them — the signature of audit-blind agent execution. The ruleset covers Run Command, Session Manager, port-forwarding, offline execution, and daemonization-based evasion, closing gaps that process-ancestry-only or CloudTrail-only approaches leave wide open.</li><li>Test the assumption that scoping IAM permissions to specific SSM document types (or GCP metadata operations) creates a meaningful security boundary. We prove across two clouds that \"download-only,\" \"update-only,\" and \"metadata-only\" IAM restrictions do not prevent root code execution — the agents execute every plugin as root with no sandboxing, no payload signature, and no path containment. Attendees can audit their own IAM policies for these illusory boundaries and replace them with controls that actually hold: instance-level network segmentation, mandatory document approval workflows, and host-side execution monitoring.</li><li>Identify and remediate a new class of persistence and anti-forensics techniques that live in the cloud control plane, not on the instance disk — surviving reimaging, evading forensic acquisition, and auto-enrolling new infrastructure. We demonstrate State Manager tag-targeted associations (payload in the cloud, not on disk, auto-captures new instances), CloudTrail-blind local execution directories, and forged inventory that reports false compliance to AWS Config and Security Hub. Attendees learn to hunt for these by correlating association metadata against expected baselines, monitoring for local commands directory writes, and cross-validating inventory data against independent ground truth.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#living-off-the-agent-exploiting-the-root-daemon-every-cloud-vm-trusts-56156"
+  },
+  {
+   "id": "56698",
+   "kind": "briefing",
+   "title": "Eyes on the Edge: From an In-the-Wild AitM Framework to an IP-Camera Vulnerability Chain",
+   "start": "2026-12-10T14:30:00+00:00",
+   "end": "2026-12-10T15:00:00+00:00",
+   "room": "Victoria 4, Level 3",
+   "duration": "30-Minute",
+   "tracks": [
+    "Threat Hunting & Incident Response",
+    "Cyber-Physical Systems & IoT"
+   ],
+   "speakers": [
+    {
+     "name": "Chi-en (Ashley) Shen",
+     "company": "Cisco Talos",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#chi-en-ashley-shen-35008"
+    }
+   ],
+   "description": "<p>IP-camera vulnerabilities are usually disclosed as isolated product bugs. This Briefing fills the gap that disclosures often leave: how familiar IoT failures become operational capability for a real attacker, and how that capability supports the attacker's broader operational objectives. Through attacker code, implant reverse engineering, packet evidence, root-cause analysis, and an end-to-end exploit demonstration, we connect the vulnerability chain to live, edge-resident AitM tradecraft.</p><p>In February 2026, we disclosed DKnife, a Linux-based adversary-in-the-middle (AitM) framework deployed on edge devices to inspect and manipulate traffic for malware delivery, user activity monitoring, DNS hijacking, and binary-download hijacking on Windows and Android. While reversing DKnife, we found an undisclosed module built to obtain snapshots from IP cameras. Using that module as a roadmap, we reconstructed the workflow against an IP camera across firmware, mobile application, and cloud services. This investigation led to three vulnerabilities being disclosed under coordinated disclosure. Chained together, these flaws allow an attacker who can intercept camera-cloud traffic to force a fresh camera capture and recover the resulting upload without a camera account, cloud compromise, or breaking TLS cryptography.</p><p>The impact extends beyond consumer privacy. IP cameras are increasingly relevant to nation-state operations, including reconnaissance, targeting support, and post-strike damage assessment. The EU Cyber Resilience Act reflects this shift by treating smart-home security products, including security cameras, as Class I \"important products\" subject to stronger lifecycle and conformity obligations. This case shows why that matters: without enforceable lifecycle accountability, devices deployed for safety can become distributed intelligence sensors for adversaries.</p><p>We will walk through the full chain, from DKnife reverse engineering to camera firmware root-cause analysis and successful exploitation demonstration. We will also share practical guidance for users, vendors, and defenders, including DKnife indicators of compromise and detection logic for similar edge-resident AitM activity.</p><p><b>Available in-person only, not recorded for on-demand viewing.</b></p>",
+   "takeaways": "<p>A real, in-the-wild surveillance framework ships a module built to steal IP-camera snapshots at the network edge. We reverse-engineered the camera to find out exactly how, and the answer is a chain of vulnerabilities anyone on-path can exploit with no credentials.</p><ul><li>For defenders / blue teams: concrete on-the-wire signatures and IOCs to detect both the camera attack and DKnife's camera module, and what a correct firmware/cloud fix looks like. Understand the impact of this vulnerability class under the upcoming Cyber Resilience Act requirements.</li><li>For vulnerability researchers / IoT hackers: understanding the cloud-mediated IoT device analysis approach, and how the vulnerability details analysis can be facilitated by AI (AI helped to identify the firmware and RE). How hunting in the wild samples can reveal 0days.</li><li>For leadership/policy makers: mass-market, cloud-connected cameras can be turned into on-demand sensors by capable, in-the-wild frameworks, and an optional, defeatable encryption \"fix\" offers false assurance. This strengthens the case for baseline security requirements for consumer IoT (no fail-open TLS, secure-by-default encryption, anti-replay) and enforceable coordinated-disclosure expectations.<br></li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#eyes-on-the-edge-from-an-in-the-wild-aitm-framework-to-an-ip-camera-vulnerability-chain-56698"
+  },
+  {
+   "id": "55996",
+   "kind": "briefing",
+   "title": "How AI Browser Extensions Hand Attackers the Keys to Your Browser",
+   "start": "2026-12-10T14:30:00+00:00",
+   "end": "2026-12-10T15:00:00+00:00",
+   "room": "Victoria 5, Level 3",
+   "duration": "30-Minute",
+   "tracks": [
+    "AI & ML: Attack and Defense"
+   ],
+   "speakers": [
+    {
+     "name": "Yichi Zhang",
+     "company": " ",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yichi-zhang-54258"
+    },
+    {
+     "name": "Yusong Guo",
+     "company": " ",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yusong-guo-54259"
+    }
+   ],
+   "description": "<p>AI browser extensions are rapidly evolving from chat sidebars to page manipulators and finally to agentic browser controllers, with their permission demands growing sharply. Our comparative analysis of manifests from 1,000+ extensions reveals that AI extensions request dangerous permissions such as \"debugger\" at significantly higher rates than traditional extensions. The combination of high-risk permissions and agentic capabilities creates a new and widely overlooked attack surface.</p><p>Firstly, we propose a unified threat model for AI browser extensions, and identify multiple attack surfaces in their communication design — including unauthenticated message bridges, external Agent channels that can be hijacked, and injection-driven malicious tool calls. Our research uncovered multiple Critical-severity 0-day vulnerabilities affecting millions of users. By simply visiting a malicious webpage, a victim's extension can be hijacked to steal cross-origin data, take over the browser, or even execute arbitrary code. This is the first systematic security assessment of AI browser extensions from architecture to exploitation, delivering a reusable threat model and an open-source audit tool.</p>",
+   "takeaways": "<ul><li>Master the unified threat model for AI browser extensions: understand the communication links of both Agent-in-Extension and WebBridge architectures, and the principles and exploitation methods of three attack surfaces — Unauthenticated Message Bridge, External Bridge Hijack, and Injection → Malicious Tool Call.</li><li>Through 7 real-world 0-day cases, understand how these attack surfaces manifest in mainstream products, and why traditional origin validation and token authentication cannot cover all attack surfaces.</li><li>Gain actionable audit methodologies and defense recommendations: use chrome-ext-audit and the source-to-sink analysis framework for systematic security assessment of AI browser extensions, along with targeted mitigation guidance for developers (communication channel authentication and tool call allowlisting), platforms (specialized AI extension security review), and end users (identifying excessive permissions and data exfiltration behavior).</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#how-ai-browser-extensions-hand-attackers-the-keys-to-your-browser-55996"
+  },
+  {
+   "id": "56885",
+   "kind": "briefing",
+   "title": "Sight Unseen: Exploiting TCL RayNeo X3 Pro Android AR Smart Glasses \"Vulnerable Out of the Box\"",
+   "start": "2026-12-10T14:30:00+00:00",
+   "end": "2026-12-10T15:00:00+00:00",
+   "room": "Victoria 6, Level 3",
+   "duration": "30-Minute",
+   "tracks": [
+    "Mobile",
+    "Hardware / Embedded"
+   ],
+   "speakers": [
+    {
+     "name": "Edward (Actuator) Warren",
+     "company": "",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#edward-actuator-warren-54696"
+    }
+   ],
+   "description": "<p>Modern Android XR devices rely heavily on pre-installed OEM applications that operate with elevated privileges. This Briefing presents original research into application-security failures on the TCL RayNeo X3 Pro Smart AR Glasses. I demonstrate how exposed inter-process communication (IPC) interfaces in system-privileged components can be abused from a zero-permission third-party application, progressively undermining Android's permission model.</p><p>The research shows a structured escalation across confidentiality, integrity, and authority boundaries: (1) delegated access to protected GPS data without location permissions, (2) delegated execution of privileged telephony actions without CALL_PHONE permission, and (3) silent granting of dangerous runtime permissions with no user consent. In parallel, additional vulnerability classes are identified in vendor components, including arbitrary file write via path traversal and heap out-of-bounds conditions reachable in native libraries.</p><p>These findings illustrate a broader class of issues where OEM applications redefine trust boundaries through insecure IPC design, insufficient caller validation, and unsafe exposure of privileged functionality. System components effectively become confused deputies. These failures occur on a device that has no Play Store and no Play Integrity attestation. While Google continues to tighten developer verification and installation restrictions, the highest-privilege code on this platform never goes through those controls.</p>",
+   "takeaways": "<ul><li>Attendees will learn practical techniques to identify and exploit insecure IPC surfaces and vendor component flaws in privileged Android/OEM apps, applicable to mobile, IoT, and XR devices.</li><li>They will gain a structured understanding of how zero-permission apps can escalate across security boundaries via confused deputy attacks, enabling them to test similar assumptions in their own research or assessments.</li><li>Practical defensive strategies will be shared, including treating IPC as a first-class security boundary, enforcing caller validation, and reducing attack surface in pre-installed components, which is actionable for developers, vendors, and researchers.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#sight-unseen-exploiting-tcl-rayneo-x3-pro-android-ar-smart-glasses-vulnerable-out-of-the-box-56885"
+  },
+  {
+   "id": "58996",
+   "kind": "break",
+   "title": "Briefings Afternoon Refreshment Break",
+   "start": "2026-12-10T15:00:00+00:00",
+   "end": "2026-12-10T15:20:00+00:00",
+   "room": "George V 3 & 4, Level 3",
+   "duration": "",
+   "tracks": [],
+   "speakers": [],
+   "description": "<p>Join us for refreshments.</p><p><b>Open to Briefings Pass Holders. Please wear your badge for entry.</b></p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#briefings-afternoon-refreshment-break-58996"
+  },
+  {
+   "id": "59522",
+   "kind": "bonus",
+   "title": "PORTA: Exploiting Identity Broker Vulnerabilities",
+   "start": "2026-12-10T15:20:00+00:00",
+   "end": "2026-12-10T16:00:00+00:00",
+   "room": "Connaught 4, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Enterprise Security",
+    "Cloud Security"
+   ],
+   "speakers": [
+    {
+     "name": "Zixu Zhou",
+     "company": "University of Toronto",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#zixu-zhou-54375"
+    }
+   ],
+   "description": "<p>PORTA targets vulnerabilities in identity brokers translating authentication sessions from identity providers to downstream applications. In this workshop, we demonstrate how to use PORTA to exploit two bugs in identity brokers. Attendees will see PORTA running live and learn how to test brokers with PORTA. </p><p>Bring your own laptop with Docker installed and working (docker run hello-world should succeed). Intel and Apple Silicon are both supported. You will need about 5 GB of free disk space. </p><p>Contact cfp@blackhat.com for a single pull script ahead of time. </p><p><b>Open to Briefings Passholders. In-person only, not recorded for on-demand viewing.</b></p><p><b>Space is limited to 50 attendees.</b></p><p>View the full Briefing Lost in Translation: The Systemic Auth Flaws Hiding in Every Identity Broker on 10 Dec 2026 at 13:30-14:10 (Victoria 5, Level 3)</p>",
+   "takeaways": "",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#porta-exploiting-identity-broker-vulnerabilities-59522"
+  },
+  {
+   "id": "55729",
+   "kind": "briefing",
+   "title": "Every Cloud Everywhere All at Once: Inside a Multi-Cloud Credentials &amp; Data Theft Campaign",
+   "start": "2026-12-10T15:20:00+00:00",
+   "end": "2026-12-10T16:00:00+00:00",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Threat Hunting & Incident Response",
+    "Cloud Security"
+   ],
+   "speakers": [
+    {
+     "name": "Sapir Federovsky",
+     "company": "Wiz (Google)",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#sapir-federovsky-46820"
+    },
+    {
+     "name": "Maayan Bentor",
+     "company": "Wiz (Google)",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#maayan-bentor-54190"
+    }
+   ],
+   "description": "<p>What happens when an Azure specialist and a GCP expert compare notes on two seemingly isolated alerts? Initially, each of us thought they were observing another pen test, albeit a cloud-savvy one. However, after matching IOCs and spotting the same IP address striking two completely different organizations across two different cloud platforms at the same time, we realized we were looking at something much more interesting. This was a sophisticated, real-world threat actor operating across multiple cloud ecosystems simultaneously.</p><p>This is the story of how we hunted this adversary from the very first anomaly to the heart-pounding moments we watched them move laterally through a production network in real-time, praying the client would wake up and see our high-severity alerts before it was too late. </p><p>Most attackers specialize in one environment, but this campaign shattered the rulebook. We will break down how the attacker seamlessly jumped between Azure, GCP, AWS, and SaaS platforms (Okta, GitHub, and Snowflake), targeting dozens of organizations across unrelated sectors by enumerating environments, exfiltrating massive amounts of secrets, and executing highly selective data extraction.</p>",
+   "takeaways": "<ul><li>A rare real-world documentation of a coordinated multi-cloud threat actor operating at an expert level - We present a unique investigation of a single adversary operating across Azure, GCP, AWS, and SaaS platforms, demonstrating consistent tooling, infrastructure reuse, and behavioral patterns across multiple unrelated organizations and cloud environments.</li><li>Exposed long-lived cloud credentials remain one of the most dangerous attack paths in modern environments. When attached to highly privileged permissions, they become the Achilles' heel of every organization.</li><li>Practical methods for detecting large-scale cloud campaigns using small, high-confidence behavioral signals. We demonstrate how seemingly low-signal indicators, such as API enumeration patterns, shared VPN infrastructure, and consistent user-agent strings, can be combined to reliably identify and track a coordinated, multi-cloud intrusion campaign with high confidence.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#every-cloud-everywhere-all-at-once-inside-a-multi-cloud-credentials-amp-data-theft-campaign-55729"
+  },
+  {
+   "id": "56148",
+   "kind": "briefing",
+   "title": "IonStack: 1-Click Browser to Kernel Full-Chain to Get Root Shell on Android 17",
+   "start": "2026-12-10T15:20:00+00:00",
+   "end": "2026-12-10T16:00:00+00:00",
+   "room": "Victoria 5, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Exploit Development & Vulnerability Discovery",
+    "Application Security: Offense"
+   ],
+   "speakers": [
+    {
+     "name": "Frank Wu",
+     "company": "Nebula Security",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#frank-wu-54319"
+    },
+    {
+     "name": "Xiaochuan Yu",
+     "company": "Nebula Security",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#xiaochuan-yu-53626"
+    },
+    {
+     "name": "Yuan Tan",
+     "company": "Nebula Security",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yuan-tan-43166"
+    },
+    {
+     "name": "Eten Zou",
+     "company": "Nebula Security",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#eten-zou-45540"
+    },
+    {
+     "name": "Juefei Pu",
+     "company": "University of California Riverside",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#juefei-pu-48094"
+    },
+    {
+     "name": "Alex Wu",
+     "company": "UC San Diego",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#alex-wu-54706"
+    }
+   ],
+   "description": "<p>This Briefing presents IonStack, a 1-click chain that takes a stock Pixel 10 from a single web page to a root shell on Android 17, the first root on that release. We use two 0-days to demonstrate a full-chain browser-to-kernel exploit affecting Firefox versions before 151.0.3 and every Linux distribution of the last 15 years.</p><p>The first 0-day is CVE-2026-10702, a miscompilation in Firefox's JavaScript JIT. In April 2026, Anthropic's Mythos helped harden Firefox with hundreds of vulnerability patches shipped right before Pwn2Own, which caused all 7 teams to withdraw their submissions and kept the target unclaimed. However, we found the one Mythos still missed and used it with a new browser exploit technique to get a stable remote code execution in the browser.</p><p>The second is GhostLock (CVE-2026-43499), a 15-year-old (stack-)use-after-free in the Linux kernel's futex priority-inheritance path. Exploitable stack vulnerabilities are almost extinct in the modern kernel. And we turned GhostLock from a single constrained kernel write to full root under KASLR and KCFI.</p><p>We will discuss the root causes of the two 0-days and how we chained them together to get a reliable, one-click root of Android 17. An online demo is available at https://rootme.nebusec.io</p>",
+   "takeaways": "<ul><li>How a browser JIT flaw and GhostLock chain from a single web page to root on Android 17, and where each mitigation layer holds and where it does not.</li><li>How to turn an extremely constrained leakless write primitive on the newest Android kernel to get root and escape seccomp in practice, from a KASLR leak to KCFI bypass, and eventually to full kernel read and write.</li><li>A new technique for turning a Firefox JIT bug into stable, reusable code execution with WASM trick.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#ionstack-1-click-browser-to-kernel-full-chain-to-get-root-shell-on-android-17-56148"
+  },
+  {
+   "id": "56195",
+   "kind": "briefing",
+   "title": "The Core Was Suppressed, the Uncore Was Not: Leaking Intel Confidential Computing Secrets from Outside the Core",
+   "start": "2026-12-10T15:20:00+00:00",
+   "end": "2026-12-10T16:00:00+00:00",
+   "room": "Victoria 6, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Hardware / Embedded",
+    "Exploit Development & Vulnerability Discovery"
+   ],
+   "speakers": [
+    {
+     "name": "Decheng Chen",
+     "company": "South China University of Technology",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#decheng-chen-52456"
+    },
+    {
+     "name": "Yansong Gao",
+     "company": "Southeast University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yansong-gao-54484"
+    },
+    {
+     "name": "Yi Zou",
+     "company": "South China University of Technology",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yi-zou-54361"
+    },
+    {
+     "name": "Xin Zhang",
+     "company": "Shandong University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#xin-zhang-52249"
+    },
+    {
+     "name": "Zhenkai Zhang",
+     "company": "Clemson University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#zhenkai-zhang-54362"
+    },
+    {
+     "name": "Zhi Zhang",
+     "company": "The University of Western Australia",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#zhi-zhang-38466"
+    }
+   ],
+   "description": "<p>For years, a reassuring assumption has shaped Intel confidential computing: once execution enters a protected domain such as SGX or TDX, performance monitoring is suppressed to close Performance Monitoring Counter(PMC)-based side channels. This Briefing overturns that assumption. The suppression is enforced inside the CPU core, but modern Xeon processors are not just cores. They are full systems-on-chip, with shared uncore components such as mesh fabrics and memory controllers.</p><p>For the first time, we will expose this whole-chip blind spot in Intel's confidential-computing stack. We will show that while core performance monitoring is effectively suppressed during protected execution, uncore performance monitoring remains active. We identify and reverse engineer a mesh-to-memory event that turns this overlooked hardware observability into UncoreBleed, a practical side-channel primitive against Intel SGX and TDX: while a protected workload is running, the uncore quietly leaks its memory behaviors at 64-B granularity.</p><p>Importantly, UncoreBleed does not trigger any page fault or interrupt, thus creating no asynchronous enclave exit (AEX). This is why it bypasses Intel AEX-Notify, the latest SGX side-channel hardening on recent Xeon processors, and TLBlur, the off-the-shelf SGX software defense built on top of it. Both expect attacks to leave an AEX-visible footprint, while UncoreBleed leaves none.</p><p>We weaponize UncoreBleed against SGX in two end-to-end attacks on Xeon platforms: recovering JPEG images from a Libjpeg enclave and extracting RSA private keys from an enclaved RSA engine. We further validate UncoreBleed against Intel TDX, showing that the same uncore monitoring primitive remains feasible against running Trust Domains.</p><p>The broader lesson is that Intel confidential computing cannot be secured by core-level hardening alone. If the uncore can still watch protected execution, system-wide hardening must treat the whole chip as the trusted boundary.</p>",
+   "takeaways": "<ul><li>Intel confidential computing does not fully suppress performance monitoring. Attendees will learn how our attacks overturn the long-held assumption that Intel confidential computing suppresses performance monitoring enough to close PMC-based side channels: the core goes silent, but the uncore keeps observing protected execution.</li><li>The uncore hides a practical side-channel primitive. We will walk through how we reverse engineered an event in the mesh-to-memory subsystem, recovered its filtering semantics, undocumented event codes, and address-to-M2M mappings, and turned it into 64-byte monitoring of selected protected memory accesses across multiple Xeon generations.</li><li>UncoreBleed is an AEX-free side channel that breaks the latest defense model. Attendees will see how UncoreBleed becomes the first PMC-based side channel against SGX, bypassing Intel's latest SGX side-channel hardening and off-the-shelf SGX software defense. We will also show why UncoreBleed remains feasible against TDX, motivating uncore-level mitigations as a necessary part of Intel confidential-computing security.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#the-core-was-suppressed-the-uncore-was-not-leaking-intel-confidential-computing-secrets-from-outside-the-core-56195"
+  },
+  {
+   "id": "58479",
+   "kind": "briefing",
+   "title": "The Black Hat Europe Network Operations Center (NOC) Report",
+   "start": "2026-12-10T16:20:00+00:00",
+   "end": "2026-12-10T17:00:00+00:00",
+   "room": "George V 1 & 2, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Network Security",
+    "Application Security: Defense"
+   ],
+   "speakers": [
+    {
+     "name": "Neil (Grifter) Wyler",
+     "company": "Coalfire",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#neil-grifter-wyler-33062"
+    },
+    {
+     "name": "Bart Stump",
+     "company": "Coalfire",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#bart-stump-33063"
+    }
+   ],
+   "description": "<p>Back with another year of soul-crushing statistics, the Black Hat NOC team will be sharing all of the data that keeps us equally puzzled, and entertained, year after year. We'll let you know all the tools and techniques we're using to set up, stabilize, and secure the network, and what changes we've made over the past year to try and keep doing things better. Of course, we'll be sharing some of the more humorous network activity and what it helps us learn about the way security professionals conduct themselves on an open WiFi network.</p>",
+   "takeaways": "<ul><li>Insight into the tools and techniques behind securing a high-stakes, high-traffic network.</li><li>Real-world data on how security professionals behave on open WiFi.</li><li>Lessons for improving your own network security practices. </li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#the-black-hat-europe-network-operations-center-noc-report-58479"
+  },
+  {
+   "id": "55838",
+   "kind": "briefing",
+   "title": "Too Close to the Metal: Cross-Tenant Attacks in GPU Neo-Clouds",
+   "start": "2026-12-10T16:20:00+00:00",
+   "end": "2026-12-10T17:00:00+00:00",
+   "room": "Victoria 4, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Platform Security",
+    "Cloud Security"
+   ],
+   "speakers": [
+    {
+     "name": "Yakir Kadkoda",
+     "company": "Lava",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yakir-kadkoda-43775"
+    },
+    {
+     "name": "Michael Katchinskiy",
+     "company": "Lava",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#michael-katchinskiy-46362"
+    }
+   ],
+   "description": "<p>AI did not just create new models. It created a new kind of cloud: GPU neo-clouds.</p><p>Neo-clouds let anyone rent high-end, often bare-metal GPU infrastructure in minutes. They look like hyperscalers from the customer side, but their security boundaries are newer, thinner, and closer to the underlying infrastructure.</p><p>This Briefing presents cross-tenant vulnerabilities and design flaws found across multiple neo-cloud providers using only standard customer access. The findings span the layers that make neo-clouds different from traditional cloud: backend accelerator fabrics, shared storage systems, bare-metal hosts, and out-of-band management paths.</p><p>In one class of issues, we were able to mount filesystems belonging to other tenants. In another, exposed InfiniBand fabric controls allowed us to map the backend network, observe GPU-related fabric traffic, and influence traffic flow through the fabric. In a third scenario, we show how a tenant on a bare-metal host could reach the server's own BMC through an unauthenticated interface, crossing toward the management network customers are never meant to reach.</p><p>Rather than treating GPU neo-clouds as traditional clouds with expensive GPUs, this talk examines what changes when tenants rent bare-metal servers inside newer infrastructure built around AI-scale GPU clusters. We conclude with a tenant-side methodology, assessment tool, and checklist for evaluating overlooked layers of GPU neo-cloud security before running sensitive workloads.</p>",
+   "takeaways": "<ul><li>Understand the GPU neo-cloud attack surface. Attendees will learn how security issues appear in AI infrastructure layers that are rarely discussed in traditional cloud security, including accelerator fabrics such as InfiniBand and RoCE, GPU-related systems, shared storage, bare-metal hosts, and out-of-band management planes. In mature hyperscalers, many of these layers are heavily abstracted away from tenants. In GPU neo-clouds, tenants may be much closer to them. Attendees will see how tenant isolation can break down beneath the operating system and cloud API, including cases where a tenant can observe, influence, or reach infrastructure that should have remained isolated.</li><li>Assess a GPU neo-cloud from the customer side. Attendees will learn how to safely evaluate a rented GPU environment from a normal tenant position and use our assessment tool to identify risky exposure before running sensitive workloads.</li><li>Harden the infrastructure behind GPU workloads. Attendees who operate AI clusters, GPU clouds, or data center environments will learn which backend controls to validate, including fabric isolation, storage authorization, management-plane scoping, admin access paths, cleanup workflows, and evidence that tenant isolation actually works.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#too-close-to-the-metal-cross-tenant-attacks-in-gpu-neo-clouds-55838"
+  },
+  {
+   "id": "57277",
+   "kind": "briefing",
+   "title": "MCPocalypse: When the Universal Connector Meets Reality",
+   "start": "2026-12-10T16:20:00+00:00",
+   "end": "2026-12-10T17:00:00+00:00",
+   "room": "Victoria 5, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "AI & ML: Attack and Defense",
+    "Enterprise Security"
+   ],
+   "speakers": [
+    {
+     "name": "Yotam Perkal",
+     "company": "Pluto Security",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yotam-perkal-40530"
+    },
+    {
+     "name": "Gil Maman",
+     "company": "Pluto Security",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#gil-maman-52012"
+    }
+   ],
+   "description": "<p>The Model Context Protocol (MCP) is becoming the default way AI agents connect to cloud accounts, source control, and internal APIs. In just two years, it has evolved from a specification into production infrastructure, deployed on developer laptops and inside corporate VPCs, holding real credentials and performing real work on behalf of users who never considered it a network service.<br></p><p>Over the last year, we conducted what we believe is the largest systematic security audit of the MCP ecosystem to date. We have identified and reported over 100 vulnerabilities across popular open-source and vendor-official MCP servers, 53 are already public, 39 have assigned CVEs, and more than 50 remain in ongoing coordinated disclosure or follow-up. The affected projects represent a who's who of the ecosystem: Microsoft, Google, AWS, Dropbox, Hugging Face, Cloudflare, Docker, IBM, ByteDance, CircleCI, GitLab, Neo4j, Anthropic-adjacent projects, and dozens more, often spanning multiple MCP servers from the same vendor.<br></p><p>Three attack surfaces recur throughout the ecosystem:<br>•Server implementation vulnerabilities: SSRF through unvalidated URL headers and credential forwarding, arbitrary file writes leading to remote code execution, unauthenticated management endpoints, and sandbox escapes.<br>•DNS rebinding of local MCP servers: Any webpage a developer opens can potentially reach their agent's tools and act with the developer's credentials. This was our largest single finding class, affecting more than 50 servers.<br>•Model-layer abuse: MCP servers can become conduits for indirect prompt injection or targets for tool squatting, turning trust between agents, tools, and users into an attack surface.<br></p><p>We will explain our audit methodology, demonstrate three live exploit chains, one for each attack surface, and present the ecosystem-wide patterns that emerge from our research and findings from the broader security community. We will also share the AI-driven security-evaluation process that made an audit of this scale possible and release mcp_binder, our open-source DNS-rebinding lab for MCP servers, which we will also present at Black Hat Europe Arsenal.<br></p>",
+   "takeaways": "<ul><li>An evidence-based, ecosystem-wide picture of the MCP attack surface. Attendees will leave with a three-surface threat model (implementation / DNS rebinding / model), the recurring failure patterns in each, and the ability to reason about MCP risk in their own environment.</li><li>Reproducible tooling to test their own deployments. mcp_binder for DNS-rebinding assessment of local MCP servers, the first public tool we know of for this specific attack class against MCPs, and an MCP Security Evaluation Skill for source-review-driven audits at scale. Both aimed to be released open-source in conjunction with the briefing (we also submitted mcp_binder to the Arsenal CFP).</li><li>Three role-specific hardening checklists and tips (for MCP builders, deployers/users, and security researchers), each distilled from the failure modes we saw repeat across the vulnerability pool.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#mcpocalypse-when-the-universal-connector-meets-reality-57277"
+  },
+  {
+   "id": "56367",
+   "kind": "briefing",
+   "title": "Crashing the Paper Airplane: How Telegram's 0-Click Parsers, E2EE Defaults, and Bug Bounty Program Fall Short",
+   "start": "2026-12-10T16:20:00+00:00",
+   "end": "2026-12-10T17:00:00+00:00",
+   "room": "Victoria 6, Level 3",
+   "duration": "40-Minute",
+   "tracks": [
+    "Application Security: Offense",
+    "Exploit Development & Vulnerability Discovery"
+   ],
+   "speakers": [
+    {
+     "name": "Saifeldeen (wr3nchsr) Aziz",
+     "company": "Cyshield",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#saifeldeen-wr3nchsr-aziz-54728"
+    },
+    {
+     "name": "Ibrahim (the storm) ElSayed",
+     "company": "",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#ibrahim-the-storm-elsayed-41969"
+    }
+   ],
+   "description": "<p>Telegram markets itself as a private messenger to more than one billion users. We put that claim under the light: which conversations are end-to-end encrypted? Can Telegram's servers observe what is being shared inside an encrypted chat?</p><p>We answer these questions through a deep, cross-platform implementation review of Telegram's Android, iOS, and Desktop clients. We examine default Cloud Chats, which trust Telegram's servers, and Secret Chats, which must remain secure even when the server is malicious. One application provides the same messaging features under two opposing threat models while reusing shared resources, media pipelines, and native parsers.</p><p>During the Briefing, we will discuss at least five vulnerability groups comprising two zero-click and three one-click attack paths. The findings include out-of-bounds reads and writes, type confusion, stack and heap corruption, and bypasses of Telegram's client-side fixes and observed server-side mitigations. Collectively, they affect Telegram's official Android, iOS and Desktop clients. Demos will include Secret Chat privacy failures and leaks, plenty of crashes, and remote code execution through a zero-click memory-corruption chain.</p><p>The Briefing closes by examining Telegram's bug bounty program, which in my view is at odds with current industry practice. Based on our experience, its technical triage was weak, its rewards were below comparable programs, and the terms offered to us restricted publication. These factors discourage security research. The results are visible in the product: incomplete fixes, long patch gaps, and low-hanging attack surfaces that survive far longer than they should.</p><p>You'll leave this Briefing with an evidence-based understanding of Telegram's actual privacy boundaries, a technical walkthrough of multiple zero-click paths from message delivery to code execution, and a practical way to assess how architecture, patching, and bounty incentives combine to shape security.</p>",
+   "takeaways": "<ul><li>Telegram Users: Telegram's privacy messaging is broader than the protections its product actually provides. Attendees will learn to distinguish Cloud Chats from Secret Chats, identify which information can still cross the E2EE boundary, and determine whether Telegram's defaults and guarantees match their expectations.</li><li>Security professionals: Attendees will receive a deep technical analysis of five vulnerability groups across Telegram's Android, iOS, and Desktop clients, including their reachability, root causes, exploit primitives, attempted fixes, and subsequent bypasses. They will see why server-side validation cannot replace root-cause client remediation and how these failures progress from privacy leaks to zero-click memory corruption and potential RCE.</li><li>Telegram: Telegram should modernize its bug bounty program with technically competent triage, predictable terms that preserve researchers' ability to publish, and impact-driven rewards.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#crashing-the-paper-airplane-how-telegrams-0-click-parsers-e2ee-defaults-and-bug-bounty-program-fall-short-56367"
+  },
+  {
+   "id": "55640",
+   "kind": "on-demand",
+   "title": "Breaking Android's Last Recovery Boundary: From Malicious APK Resources to Zero-Click MMS PDoS",
+   "start": "2026-12-10T22:30:00+00:00",
+   "end": "2026-12-10T23:00:00+00:00",
+   "room": "On-Demand",
+   "duration": "40-Minute",
+   "tracks": [
+    "Mobile",
+    "Exploit Development & Vulnerability Discovery"
+   ],
+   "speakers": [
+    {
+     "name": "Sheng (Cxxsheng) Cao",
+     "company": "Huazhong University of Science and Technology",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#sheng-cxxsheng-cao-49450"
+    },
+    {
+     "name": "Zhiniang Peng",
+     "company": "Huazhong University of Science and Technology",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#zhiniang-peng-51683"
+    },
+    {
+     "name": "Songzhou (Canyie) Shi",
+     "company": "LSPosed Team",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#songzhou-canyie-shi-45529"
+    },
+    {
+     "name": "Haoyu Wang",
+     "company": "Huazhong University of Science and Technology",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#haoyu-wang-55189"
+    },
+    {
+     "name": "Hao Zhou",
+     "company": "The Hong Kong Polytechnic University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#hao-zhou-55311"
+    },
+    {
+     "name": "WeiMin Cheng",
+     "company": "",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#weimin-cheng-40305"
+    }
+   ],
+   "description": "<p>Android packages treat manifests, XML metadata, strings, drawables, and images as static resources, yet privileged framework components routinely parse those resources during service startup and security-sensitive UI flows. A manifest may store only a compact resource ID while AAPT places the referenced value in Binary XML, resources.arsc, a compressed APK entry, or an image file. Package Manager records the component at installation, but a later system-service lifecycle becomes the parser of the package-owned bytes.</p><p>Our first proof used this separation to inject an enormous UTF-16 value through Account Manager. The crash was reproduced but rejected as a security issue because Safe Mode could remove the third-party package. That rejection changed the research question: does Safe Mode actually prevent every privileged lifecycle from resolving attacker-controlled resources? It does not.</p><p>We found direct Package Manager lookups that bypass Safe Mode's intent-resolution filter (C1), boot-time metadata queries that execute before the filter becomes active (C2), and a Device Admin revocation deadlock in which the only removal UI parses resources owned by the admin it must remove. We also reconstructed a complementary remote path: a crafted DNG received by the preinstalled messaging application is rendered by SystemUI as notification content, replayed after SystemUI restarts, and rebuilt from persistent message state after reboot. Safe Mode keeps both privileged components enabled, so a trusted package identity continues to replay attacker-controlled media.</p><p>Framework-realistic fuzzing supplied the XML, drawable, and native-image failure primitives used to exercise these recovery paths. We use recovery-resistant PDoS to mean that ordinary reboot, Safe Mode, and normal role-removal or uninstall flows do not restore a usable device. Factory reset remains effective, and privileged ADB or recovery intervention may also recover a suitably configured device.</p><p>The campaign produced 33 tracked reports, 12 rated Critical and 15 rated High, which were assigned 18 Android CVEs.</p><p><b>Briefing is available On-Demand only to Briefings Pass Holders via the Black Hat Events App, December 17 - January 29.</b></p>",
+   "takeaways": "<ul><li>Attendees will come away understanding how Android's consumer recovery protections are actually supposed to work, Safe Mode's package-level filtering, the intent-resolution gate that is meant to enforce it, and the role-revocation flow meant to let a user remove a privileged app, and exactly where each of those protections quietly stops applying: an API that never enters the filtering path, a boot window before the filter is active, and an identity-based exemption that never checks what content a trusted app is allowed to keep processing.</li><li>Attendees will see a concrete technique for converting a parser crash into an unremovable privileged state: when the only UI that can revoke a role must render that role owner's resources before exposing the revoke control, crashing that UI leaves the role permanently active, no different in practical effect from a privilege the user can no longer take back.</li><li>Attendees will see every denial-of-service category Android's own disclosure process recognizes, demonstrated end to end in a single campaign: locally triggered and remotely delivered, interaction-required and zero-click, temporary and recovery-resistant across reboot, Safe Mode, and normal uninstall, so they leave with a complete map of where a crash primitive can land on that spectrum instead of one isolated example.</li><li>Attendees will learn a case where a security hardening measure became the vulnerability itself: a sanitizer added specifically to catch memory-unsafe integer overflows also traps overflows that are arithmetically harmless, and once that sanitized library sits inside a privileged, attacker-reachable component, the mitigation becomes the crash primitive, a trade-off worth checking for in any system-critical native library compiled with the same policy.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#breaking-androids-last-recovery-boundary-from-malicious-apk-resources-to-zero-click-mms-pdos-55640"
+  },
+  {
+   "id": "57237",
+   "kind": "on-demand",
+   "title": "Breaking Linux Boot Trust: A UEFI Bootkit Across Shim, GRUB, and the Kernel",
+   "start": "2026-12-10T22:30:00+00:00",
+   "end": "2026-12-10T23:00:00+00:00",
+   "room": "On-Demand",
+   "duration": "40-Minute",
+   "tracks": [
+    "Malware",
+    "Reverse Engineering"
+   ],
+   "speakers": [
+    {
+     "name": "Alejandro Vázquez Vázquez",
+     "company": "",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#alejandro-vzquez-vzquez-54620"
+    }
+   ],
+   "description": "<p>The Linux boot chain is built on a layered trust model where each component - from UEFI firmware through Shim, GRUB, and the kernel - verifies the next before passing control. Secure Boot, measured boot, and signature enforcement are designed to ensure that only authorized code executes before the operating system starts. However, the security of this model depends entirely on the integrity of every stage, and weaknesses at any point can subvert the entire trust foundation.</p><p>While UEFI bootkits targeting Windows have been publicly documented and studied for years, the Linux boot chain has received significantly less attention from an offensive research perspective. Despite recent indicators that firmware-level threats against Linux are emerging, there is still no complete, publicly available UEFI bootkit implementation that can be studied and reproduced end to end.</p><p>This Briefing presents a fully functional UEFI bootkit for Linux capable of hooking and modifying every stage of the boot chain in memory, from Shim through GRUB to the compressed kernel, enabling unsigned kernel code to execute on fully updated systems with Secure Boot enabled. We walk through the complete infection chain, demonstrating how each trust boundary is identified, targeted, and subverted through specific hooking and patching techniques at the firmware level.</p><p>The Briefing covers the reverse engineering process required to understand the internal structures of each boot component, the specific techniques used to intercept and modify execution flow at each stage, how kernel integrity mechanisms are bypassed before the operating system initializes, and how the bootkit enables the deployment of kernel-level rootkits for post-compromise persistence. All source code, reverse engineering notes, and multiple Linux kernel rootkits will be publicly released, providing the security community with a complete framework to study, reproduce, and defend against firmware-level threats targeting Linux.</p><p><b>Briefing is available On-Demand only to Briefings Pass Holders via the Black Hat Events App, December 17 - January 29.</b></p>",
+   "takeaways": "<ul><li>Understand how the Linux UEFI boot chain works internally, including the trust relationships between Shim, GRUB, and the kernel, and where the security-critical boundaries exist that can be targeted at the firmware level.</li><li>Learn the specific reverse engineering and hooking techniques required to intercept and modify each stage of the Linux boot chain from UEFI, including how Secure Boot verification, kernel signature enforcement, and integrity mechanisms can be subverted in memory before the operating system initializes.</li><li>Gain access to a complete, publicly released bootkit framework with full source code, kernel rootkits, and documentation, enabling security teams to reproduce firmware-level attacks against Linux systems for threat emulation, red team operations, and the development of detection and monitoring capabilities.<br></li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#breaking-linux-boot-trust-a-uefi-bootkit-across-shim-grub-and-the-kernel-57237"
+  },
+  {
+   "id": "56060",
+   "kind": "on-demand",
+   "title": "FrostyMorph &amp; Friends: Reverse Engineering Secret Blizzard's .NET Arsenal",
+   "start": "2026-12-10T22:30:00+00:00",
+   "end": "2026-12-10T23:00:00+00:00",
+   "room": "On-Demand",
+   "duration": "40-Minute",
+   "tracks": [
+    "Reverse Engineering",
+    "Malware"
+   ],
+   "speakers": [
+    {
+     "name": "Andreas Klopsch",
+     "company": "Microsoft",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#andreas-klopsch-43799"
+    }
+   ],
+   "description": "<p>This Briefing delivers an in-depth technical analysis of advanced .NET malware and associated tooling attributed to the nation-state APT group Secret Blizzard (Federal Security Service (FSB)).</p><p>Our Briefing begins with ShadowWraith, a sophisticated and highly modular .NET backdoor engineered for long-term persistence and equipped with an extensive command-and-control (C2) channel. The analysis covers its architecture and execution flow, highlighting how individual modules can be dynamically loaded at runtime. We examine its configuration handling, command-and-control protocol and loadable modules. ShadowWraith stands out due to its emphasis on establishing a secure communication channel protected by multiple layers of encryption, including a flexible cryptographic design that can alter communication behavior based on configuration.</p><p>Next, we examine FrostyStash, a multi-component framework consisting of an orchestrator, a system module, and a network module. FrostyStash is notable for its unique inter-component communication, achieved through abuse of the Windows Messaging subsystem to relay data across all three components. We dissect the communication model in detail, along with the role of each component within the framework. Additionally, we provide a timeline of changes introduced to FrostyStash by analyzing its evolution over time, highlighting key implementation differences and evolutionary trends.</p><p>In the final part of the Briefing, we present a deep-dive analysis of FrostyMorph, a custom .NET obfuscator deployed alongside FrostyStash. FrostyMorph abuses .NET GUID streams to conceal string decryption keys within metadata, significantly increasing reverse-engineering complexity. In addition to analyzing its obfuscation strategy, we discuss how we approached this obfuscator and developed a custom deobfuscator to accelerate our analysis workflow. The deobfuscator will be released alongside this research and made available to the security community.</p><p>We conclude with key takeaways, lessons learned throughout the investigation, and practical insights for defenders and malware analysts facing similar techniques in future campaigns.</p><p><b>Briefing is available On-Demand only to Briefings Pass Holders via the Black Hat Events App, December 17 - January 29.</b></p>",
+   "takeaways": "<ul><li>Attendees will gain a deeper understanding of how modern espionage malware is structured. Through ShadowWraith and FrostyStash, we show two very different approaches to modular malware design, command-and-control frameworks, and long-term operational flexibility.</li><li>Attendees will learn how .NET GUID streams can be abused to store runtime cryptographic material and complicate static analysis. We also demonstrate practical techniques for reversing and deobfuscating this protection mechanism that can be adapted for automated analysis workflows.</li><li>Attendees will gain an understanding of how layered malware communication protocols are designed and implemented. By walking through ShadowWraith's command-and-control protocol, attendees will see how encryption, integrity checks, and configurable protocol layers work together to protect and obfuscate malware communications.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#frostymorph-amp-friends-reverse-engineering-secret-blizzards-net-arsenal-56060"
+  },
+  {
+   "id": "56426",
+   "kind": "on-demand",
+   "title": "Keys Under the Doormat: From MQTT to Mass Vehicle Compromise",
+   "start": "2026-12-10T22:30:00+00:00",
+   "end": "2026-12-10T23:00:00+00:00",
+   "room": "On-Demand",
+   "duration": "30-Minute",
+   "tracks": [
+    "Hardware / Embedded",
+    "Exploit Development & Vulnerability Discovery"
+   ],
+   "speakers": [
+    {
+     "name": "Linfeng Xiao",
+     "company": " ",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#linfeng-xiao-45093"
+    },
+    {
+     "name": "Ying'ao Chen",
+     "company": "Unitree Robotics",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yingao-chen-53724"
+    }
+   ],
+   "description": "<p>TLS, mutual authentication, and ACLs are widely treated as the security baseline for MQTT in connected vehicles. Our research shows that this assumption is incomplete. Across real production deployments, we found a repeatable failure mode in which attackers who gain or mint valid identities can still break tenant boundaries, poison authorization logic, and pivot from embedded messaging channels into cloud and vehicle-adjacent functions. We call this pattern Post-Auth Collapse (PAC).</p><p>This Briefing turns PAC into a practical offensive and defensive model. We show how credentials can be recovered from apps, firmware, and cloud issuance flows; how topic namespace and wildcard semantics can undermine broker authorization; and how a single authenticated foothold can scale into cross-tenant or cross-brand impact. The talk is grounded in sanitized case studies spanning 11 major OEMs and 18 production models, representing more than 5 million potentially affected vehicles.</p><p>Attendees will leave with a root-cause taxonomy, reproducible validation methodology, and a concrete hardening checklist for MQTT-based embedded platforms. The goal is to help defenders move beyond \"baseline controls deployed\" and toward authorization designs that still hold under real adversarial conditions.</p><p><b>Briefing is available On-Demand only to Briefings Pass Holders via the Black Hat Events App, December 17 - January 29.</b></p>",
+   "takeaways": "<ul><li>Why the automotive industry's \"MQTT is fixed\" narrative is dangerously incomplete: PAC shows how attackers can turn a single valid session into cross-tenant, cross-brand, and fleet-scale impact.</li><li>How to reproduce PAC in the real world using repeatable techniques for credential acquisition, privileged identity abuse, namespace manipulation, and cross-protocol pivoting.</li><li>How to actually defend connected-vehicle MQTT systems when mTLS, ACLs, and hardened credential storage are not enough on their own.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#keys-under-the-doormat-from-mqtt-to-mass-vehicle-compromise-56426"
+  },
+  {
+   "id": "55670",
+   "kind": "on-demand",
+   "title": "Rooting Your Robots: Breaking Authentication Across Quadruped and Humanoid Robots",
+   "start": "2026-12-10T22:30:00+00:00",
+   "end": "2026-12-10T23:00:00+00:00",
+   "room": "On-Demand",
+   "duration": "30-Minute",
+   "tracks": [
+    "Cyber-Physical Systems & IoT"
+   ],
+   "speakers": [
+    {
+     "name": "Yuqiao Yang",
+     "company": "University of Electronic Science and Technology of China",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yuqiao-yang-48105"
+    },
+    {
+     "name": "Fuchen Ma",
+     "company": "Tsinghua University",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#fuchen-ma-54389"
+    },
+    {
+     "name": "Ting Chen",
+     "company": "University of Electronic Science and Technology of China",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#ting-chen-40804"
+    },
+    {
+     "name": "Yu Jiang",
+     "company": "Tsinghua University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yu-jiang-54605"
+    },
+    {
+     "name": "Yuanyuan Yuan",
+     "company": "Tsinghua University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yuanyuan-yuan-45911"
+    },
+    {
+     "name": "Yuanming Xie",
+     "company": "University of Electronic Science and Technology of China",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yuanming-xie-54606"
+    },
+    {
+     "name": "Minglang Li",
+     "company": "University of Electronic Science and Technology of China",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#minglang-li-54607"
+    },
+    {
+     "name": "Xinnuo Ying",
+     "company": "University of Electronic Science and Technology of China",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#xinnuo-ying-54608"
+    },
+    {
+     "name": "Ao Wang",
+     "company": "Tsinghua University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#ao-wang-45336"
+    },
+    {
+     "name": "Jiaxin Dong",
+     "company": "Tsinghua University",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#jiaxin-dong-54609"
+    }
+   ],
+   "description": "<p>Legged robots, quadrupeds and humanoids alike have achieved mass deployment across homes, offices, and industrial facilities. Unitree commands nearly 70% of the global market share. DeepRobotics holds the #2 position worldwide with over 85% market share in power grid inspection. Agibot stands as one of the most prominent Chinese humanoid robotics companies. Xiaomi CyberDog stands as one of the most representative open quadruped platforms. We selected representative flagship models from these four major platforms for our analysis. Together, these four platforms span open platforms to commercial to industrial tiers. They share one catastrophic commonality: their authentication architectures are either absent by design or shattered by implementation. The authentication designs of commercial legged robots have never been systematically studied.</p><p>We will present the first such analysis, modeling the human-robot trust lifecycle across three phases: device discovery, identity authentication, and post-authentication operation, and systematically auditing the full attack surface of the four platforms. The findings are devastating: every phase, every platform, authentication is either missing by design or broken by implementation, with bypass achievable in all cases.</p><p>We identify a novel vulnerability class: Physiological Motion Vulnerabilities. Without injecting malicious code, an attacker can weaponize legitimate motion primitives by orchestrating physiologically anomalous action sequences, driving the robot to execute unexpected, undefined dangerous motions, self-destructive leaps and falls, transforming \"normal movement\" into targeted physical destruction, and even bodily harm to humans.</p><p>Building on these findings, we design and demonstrate three end-to-end attacks:</p><p>• Full Body Takeover: Unauthorized complete control of locomotion and sensory systems</p><p>• Sensory Hijacking: Covert activation of cameras for physical space surveillance</p><p>• Physiological Destruction: Device self-damage via malicious motion choreography</p><p>All attacks are executable without authorization and without physical access. We have responsibly disclosed all vulnerabilities to affected vendors.</p><p><b>Briefing is available On-Demand only to Briefings Pass Holders via the Black Hat Events App, December 17 - January 29.</b></p>",
+   "takeaways": "<ul><li>A reusable three-phase framework (discovery → authentication → post-auth operation) that attendees can apply to audit authentication in other robot or cyber-physical systems, not just legged robots.</li><li>Concrete implementation-level patterns that break \"secure-looking\" designs in practice, such as hardcoded keys in binaries, shared certificates across all units, and no-op authorization functions, so attendees know exactly what to look for during their own reviews.</li><li>Evidence that current robot controllers have no biomechanical safety envelope: we forced commercial quadrupeds into gait-and-motion combinations no real dog could physically perform (e.g., synchronized ipsilateral leg movement combined with a sharp turn), and every one of these physically impossible commands was accepted and executed as valid. Attendees will learn to test command sequences against real animal biomechanics, not just individual command syntax.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#rooting-your-robots-breaking-authentication-across-quadruped-and-humanoid-robots-55670"
+  },
+  {
+   "id": "55618",
+   "kind": "on-demand",
+   "title": "Too Many Findings, Not Enough Meaning: Building an AWS-Native Security Graph for Permission Governance, Boundary Detection, and Threat Containment",
+   "start": "2026-12-10T22:30:00+00:00",
+   "end": "2026-12-10T23:00:00+00:00",
+   "room": "On-Demand",
+   "duration": "30-Minute",
+   "tracks": [
+    "Defense & Resilience",
+    "Cloud Security"
+   ],
+   "speakers": [
+    {
+     "name": "Chandler Niu",
+     "company": "Bitget Security Lab",
+     "role": "Speaker",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#chandler-niu-54603"
+    },
+    {
+     "name": "Jesse Cao",
+     "company": "Bitget Security Lab",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#jesse-cao-40241"
+    },
+    {
+     "name": "Aaron",
+     "company": "Bitget Security Lab",
+     "role": "Contributor",
+     "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#aaron-49739"
+    }
+   ],
+   "description": "<p>Your AWS environment changed again overnight. IAM roles gained or retained access to thousands of resources, test accounts acquired new network paths into protected workloads, Inspector reported vulnerable assets, and GuardDuty raised suspicious-activity findings. Which of these signals represents real business risk—and which Security Group, IAM permission, or AWS relationship should defenders change first?</p><p>Most cloud security tools answer only one part of that question. Static IAM analysis shows what a role can do, but not how those permissions are used on each connected resource. CloudTrail shows observed activity, but not whether an unusual permission reaches a critical business asset. Raw graph diff reports every changed edge, but not whether hundreds of edges represent one boundary failure. Inspector and GuardDuty identify local asset risk, but do not explain the downstream network, identity, and business impact.</p><p>In this Briefing, we will show how we built an AWS-native security graph that combines network reachability, IAM permissions, CloudTrail behavior, AWS-native security findings, business context, and root-cause evidence. In a recent enterprise snapshot, the graph contained 61,330 active nodes and more than 5.9 million security-relevant relationships, including 4.32 million network edges and 1.61 million permission edges.</p><p>We will present two relationship-level permission analyses using 30 days of CloudTrail activity for 238 IAM roles associated with business-critical assets. The first compares configured and observed actions for each role-to-resource relationship to identify least-privilege review candidates. The second derives dominant permission patterns across groups of similar adjacent resources and identifies individual configuration outliers. The resulting report surfaced findings for 97 roles. Permission-convergence analysis compressed 37,483 adjacent relationships into 137 reviewable findings, while peer analysis identified isolated exceptions inside resource groups containing as many as 3,761 neighbors. Unobserved actions are treated as evidence for review—not as instructions for automatic removal.</p><p>We will also show how risk-adaptive aggregation converts network change into operational boundary events. In one cross-snapshot analysis, the system identified 1,670 newly added test-to-non-test network edges. Rather than generating 1,670 alerts, it preserved the edges as evidence and compressed them into 29 events: 28 destination-centric alerts involving business-critical assets or protected VPCs, and one account-pair summary. In one case, 92 new edges from two test accounts converged on a single critical EC2 workload and became one actionable alert tied to the Security Groups responsible for the access.</p><p>Finally, we will explain how the graph incorporates AWS-native exposure features, Inspector vulnerability evidence, and GuardDuty threat evidence to create explainable risk states. Inspector tells us what may be exploitable. GuardDuty tells us what may already be happening. The graph tells us what the affected asset can reach, why it matters to the business, and which AWS control can contain it.</p><p>Attendees will leave with practical algorithms and design patterns for turning millions of AWS relationships into a small number of explainable permission findings, business-boundary events, and defensive decisions.</p><p><b>Briefing is available On-Demand only to Briefings Pass Holders via the Black Hat Events App, December 17 - January 29.</b></p>",
+   "takeaways": "<ul><li>A practical method for building an AWS-native security graph that combines network reachability, IAM permissions, CloudTrail behavior, Inspector and GuardDuty findings, business-critical asset context, and remediable AWS root-cause evidence.</li><li>Relationship-level techniques for comparing configured and observed IAM actions, finding permission outliers among thousands of similar adjacent resources, and converting the results into reviewable least-privilege governance candidates rather than unsafe automatic removals.</li><li>A risk-adaptive approach for preserving large volumes of graph evidence while compressing them into business-relevant events, tracing those events to Security Groups and IAM configurations, and using AWS-native threat and vulnerability evidence to prioritize containment.</li></ul>",
+   "url": "https://www.blackhat.com/europe/briefings/schedule/#too-many-findings-not-enough-meaning-building-an-aws-native-security-graph-for-permission-governance-boundary-detection-and-threat-containment-55618"
+  }
+ ]
+}

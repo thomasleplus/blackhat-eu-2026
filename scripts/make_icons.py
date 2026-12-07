@@ -71,12 +71,7 @@ def png(size, samples=4):
             rows.extend(round(v / samples**2) for v in acc)
 
     def chunk(tag, data):
-        return (
-            struct.pack(">I", len(data))
-            + tag
-            + data
-            + struct.pack(">I", zlib.crc32(tag + data))
-        )
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
 
     header = struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)  # 8-bit RGB
     return (
@@ -87,20 +82,24 @@ def png(size, samples=4):
     )
 
 
+def hexc(colour):
+    r, g, b = colour
+    return f"#{r:02x}{g:02x}{b:02x}"
+
+
 def svg():
-    hexc = lambda c: "#%02x%02x%02x" % c
     x0, y0, x1, y1 = BODY
+    body = f'x="{x0}" y="{y0}" width="{x1 - x0:.4f}"'
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">',
         f'<rect width="1" height="1" fill="{hexc(BG)}"/>',
-        f'<clipPath id="b"><rect x="{x0}" y="{y0}" width="{x1 - x0:.4f}" height="{y1 - y0:.4f}" rx="0.05"/></clipPath>',
-        f'<g clip-path="url(#b)"><rect x="{x0}" y="{y0}" width="{x1 - x0:.4f}" height="{y1 - y0:.4f}" fill="{hexc(PAPER)}"/>',
-        f'<rect x="{x0}" y="{y0}" width="{x1 - x0:.4f}" height="{HEADER_BOTTOM - y0:.4f}" fill="{hexc(RED)}"/></g>',
+        f'<clipPath id="b"><rect {body} height="{y1 - y0:.4f}" rx="0.05"/></clipPath>',
+        f'<g clip-path="url(#b)"><rect {body} height="{y1 - y0:.4f}" fill="{hexc(PAPER)}"/>',
+        f'<rect {body} height="{HEADER_BOTTOM - y0:.4f}" fill="{hexc(RED)}"/></g>',
     ]
     for cx0, cy0, cx1, cy1, colour in cells():
-        parts.append(
-            f'<rect x="{cx0:.4f}" y="{cy0:.4f}" width="{cx1 - cx0:.4f}" height="{cy1 - cy0:.4f}" rx="0.012" fill="{hexc(colour)}"/>'
-        )
+        size = f'width="{cx1 - cx0:.4f}" height="{cy1 - cy0:.4f}"'
+        parts.append(f'<rect x="{cx0:.4f}" y="{cy0:.4f}" {size} rx="0.012" fill="{hexc(colour)}"/>')
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 

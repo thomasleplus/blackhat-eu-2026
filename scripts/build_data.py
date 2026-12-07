@@ -29,9 +29,7 @@ KEYNOTES = [
         "of Security and Safety Methodology in AI",
         "start": "2026-12-09T09:00:00+00:00",
         "end": "2026-12-09T10:00:00+00:00",
-        "speakers": [
-            {"name": "Heidy Khlaaf", "company": "AI Now Institute", "role": "Speaker"}
-        ],
+        "speakers": [{"name": "Heidy Khlaaf", "company": "AI Now Institute", "role": "Speaker"}],
     },
     {
         "id": "keynote-2",
@@ -49,7 +47,7 @@ KEYNOTES = [
 class Sanitizer(HTMLParser):
     """Keep a small whitelist of formatting tags and drop all attributes."""
 
-    ALLOWED = {"p", "ul", "ol", "li", "br", "em", "strong", "b", "i", "code"}
+    ALLOWED = frozenset({"p", "ul", "ol", "li", "br", "em", "strong", "b", "i", "code"})
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -93,10 +91,7 @@ def load_slugs():
     if not page.exists():
         return {}
     text = page.read_text(encoding="utf-8")
-    return {
-        int(i): slug
-        for i, slug in re.findall(r'data-id="(\d+)"[^>]*href="#([^"]+)"', text)
-    }
+    return {int(i): slug for i, slug in re.findall(r'data-id="(\d+)"[^>]*href="#([^"]+)"', text)}
 
 
 def kind_of(s):
@@ -121,16 +116,13 @@ def main():
         speakers = []
         for ref in s["speakers"]:
             p = people.get(str(ref["person_id"]), {})
-            name = (
-                p.get("display_name")
-                or f'{p.get("first_name", "")} {p.get("last_name", "")}'.strip()
-            )
+            name = p.get("display_name") or f"{p.get('first_name', '')} {p.get('last_name', '')}".strip()
             speakers.append(
                 {
                     "name": name,
                     "company": p.get("company") or "",
                     "role": ref["role"],
-                    "url": f'{SPEAKERS_URL}#{speaker_anchor(name)}-{ref["person_id"]}',
+                    "url": f"{SPEAKERS_URL}#{speaker_anchor(name)}-{ref['person_id']}",
                 }
             )
         kind = kind_of(s)

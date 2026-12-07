@@ -92,6 +92,7 @@ def svg():
     body = f'x="{x0}" y="{y0}" width="{x1 - x0:.4f}"'
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">',
+        "<title>Black Hat EU 2026 planner</title>",
         f'<rect width="1" height="1" fill="{hexc(BG)}"/>',
         f'<clipPath id="b"><rect {body} height="{y1 - y0:.4f}" rx="0.05"/></clipPath>',
         f'<g clip-path="url(#b)"><rect {body} height="{y1 - y0:.4f}" fill="{hexc(PAPER)}"/>',

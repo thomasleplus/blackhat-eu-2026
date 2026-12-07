@@ -1,10 +1,12 @@
-# BH EU 2026 Planner
+# Black Hat EU 2026 Planner
 
 > [!WARNING]
 > **Use at your own risk.** This app was coded with AI. It comes with no guarantee of any kind: it may not work, the
 > schedule may be inaccurate or incomplete, and your picks and notes may be lost. Always check the official schedule.
 
 Personal, offline-capable planner for the Black Hat Europe 2026 Briefings (9–10 December 2026, ExCeL London).
+
+**Open the app: <https://thomasleplus.github.io/blackhat-eu-2026/>**
 
 - Day timelines grouped by time slot, with Must / Maybe / Skip picks and private notes
 - "My picks" view with gaps and overlapping Musts flagged, plus a Now / Next banner

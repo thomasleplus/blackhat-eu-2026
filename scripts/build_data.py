@@ -80,7 +80,7 @@ def normalize_room(room):
     return room
 
 
-def text(value):
+def plain_text(value):
     # The feed HTML-escapes plain-text fields (e.g. "&amp;"); the app renders them as text.
     return html.unescape(value or "").strip()
 
@@ -121,11 +121,12 @@ def main():
         speakers = []
         for ref in s["speakers"]:
             p = people.get(str(ref["person_id"]), {})
-            name = text(p.get("display_name")) or text(f"{p.get('first_name', '')} {p.get('last_name', '')}")
+            full_name = f"{p.get('first_name', '')} {p.get('last_name', '')}"
+            name = plain_text(p.get("display_name")) or plain_text(full_name)
             speakers.append(
                 {
                     "name": name,
-                    "company": text(p.get("company")),
+                    "company": plain_text(p.get("company")),
                     "role": ref["role"],
                     "url": f"{SPEAKERS_URL}#{speaker_anchor(name)}-{ref['person_id']}",
                 }
@@ -136,12 +137,12 @@ def main():
             {
                 "id": str(s["id"]),
                 "kind": kind,
-                "title": text(s["title"]),
+                "title": plain_text(s["title"]),
                 "start": s["iso_start_date"],
                 "end": s["iso_end_date"],
-                "room": normalize_room(text(s["room"])),
+                "room": normalize_room(plain_text(s["room"])),
                 "duration": s["duration"] or "",
-                "tracks": [text(t) for t in (s["track_1"], s["track_2"]) if t],
+                "tracks": [plain_text(t) for t in (s["track_1"], s["track_2"]) if t],
                 "speakers": speakers,
                 "description": sanitize(s["description"]),
                 "takeaways": sanitize(s["takeaway"]),

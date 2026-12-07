@@ -106,7 +106,7 @@
     },
     {
      "name": "Shlomi Azoulay",
-     "company": " ",
+     "company": "",
      "role": "Contributor",
      "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#shlomi-azoulay-54920"
     }
@@ -210,7 +210,7 @@
   {
    "id": "59423",
    "kind": "bonus",
-   "title": "Cyber-Physical Systems &amp; IoT Track Meetup",
+   "title": "Cyber-Physical Systems & IoT Track Meetup",
    "start": "2026-12-09T11:20:00+00:00",
    "end": "2026-12-09T12:00:00+00:00",
    "room": "Connaught 4, Level 3",
@@ -448,7 +448,7 @@
    "speakers": [
     {
      "name": "Swantje Lange",
-     "company": "Hasso Plattner Institute, University of Potsdam &amp; The Citizen Lab Fellow",
+     "company": "Hasso Plattner Institute, University of Potsdam & The Citizen Lab Fellow",
      "role": "Speaker",
      "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#swantje-lange-54627"
     }
@@ -538,7 +538,7 @@
   {
    "id": "57197",
    "kind": "briefing",
-   "title": "Cache&amp;Release: Turning Artifact Repositories into an Organization Wide Supply Chain Attack",
+   "title": "Cache&Release: Turning Artifact Repositories into an Organization Wide Supply Chain Attack",
    "start": "2026-12-09T14:30:00+00:00",
    "end": "2026-12-09T15:00:00+00:00",
    "room": "Victoria 4, Level 3",
@@ -1295,13 +1295,13 @@
    "speakers": [
     {
      "name": "Yichi Zhang",
-     "company": " ",
+     "company": "",
      "role": "Speaker",
      "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yichi-zhang-54258"
     },
     {
      "name": "Yusong Guo",
-     "company": " ",
+     "company": "",
      "role": "Speaker",
      "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#yusong-guo-54259"
     }
@@ -1375,7 +1375,7 @@
   {
    "id": "55729",
    "kind": "briefing",
-   "title": "Every Cloud Everywhere All at Once: Inside a Multi-Cloud Credentials &amp; Data Theft Campaign",
+   "title": "Every Cloud Everywhere All at Once: Inside a Multi-Cloud Credentials & Data Theft Campaign",
    "start": "2026-12-10T15:20:00+00:00",
    "end": "2026-12-10T16:00:00+00:00",
    "room": "George V 1 & 2, Level 3",
@@ -1711,7 +1711,7 @@
   {
    "id": "56060",
    "kind": "on-demand",
-   "title": "FrostyMorph &amp; Friends: Reverse Engineering Secret Blizzard's .NET Arsenal",
+   "title": "FrostyMorph & Friends: Reverse Engineering Secret Blizzard's .NET Arsenal",
    "start": "2026-12-10T22:30:00+00:00",
    "end": "2026-12-10T23:00:00+00:00",
    "room": "On-Demand",
@@ -1747,7 +1747,7 @@
    "speakers": [
     {
      "name": "Linfeng Xiao",
-     "company": " ",
+     "company": "",
      "role": "Speaker",
      "url": "https://www.blackhat.com/europe/briefings/schedule/speakers.html#linfeng-xiao-45093"
     },

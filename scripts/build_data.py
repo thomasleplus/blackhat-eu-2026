@@ -80,6 +80,11 @@ def normalize_room(room):
     return room
 
 
+def text(value):
+    # The feed HTML-escapes plain-text fields (e.g. "&amp;"); the app renders them as text.
+    return html.unescape(value or "").strip()
+
+
 def speaker_anchor(name):
     # Matches blackhat.com: non-ASCII letters and punctuation are dropped, spaces become dashes.
     kept = re.sub(r"[^a-z0-9\s-]", "", name.lower())
@@ -116,11 +121,11 @@ def main():
         speakers = []
         for ref in s["speakers"]:
             p = people.get(str(ref["person_id"]), {})
-            name = p.get("display_name") or f"{p.get('first_name', '')} {p.get('last_name', '')}".strip()
+            name = text(p.get("display_name")) or text(f"{p.get('first_name', '')} {p.get('last_name', '')}")
             speakers.append(
                 {
                     "name": name,
-                    "company": p.get("company") or "",
+                    "company": text(p.get("company")),
                     "role": ref["role"],
                     "url": f"{SPEAKERS_URL}#{speaker_anchor(name)}-{ref['person_id']}",
                 }
@@ -131,12 +136,12 @@ def main():
             {
                 "id": str(s["id"]),
                 "kind": kind,
-                "title": s["title"].strip(),
+                "title": text(s["title"]),
                 "start": s["iso_start_date"],
                 "end": s["iso_end_date"],
-                "room": normalize_room(s["room"]),
+                "room": normalize_room(text(s["room"])),
                 "duration": s["duration"] or "",
-                "tracks": [t for t in (s["track_1"], s["track_2"]) if t],
+                "tracks": [text(t) for t in (s["track_1"], s["track_2"]) if t],
                 "speakers": speakers,
                 "description": sanitize(s["description"]),
                 "takeaways": sanitize(s["takeaway"]),

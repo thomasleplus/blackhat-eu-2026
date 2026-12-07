@@ -1,6 +1,6 @@
 // Picks and notes, kept only in this browser's localStorage. Never sent anywhere.
 
-const KEY = "bheu26-planner.v1";
+const STORAGE_ITEM = "bheu26-planner.v1";
 export const PICKS = ["must", "maybe", "skip"];
 const MAX_NOTE = 4000;
 const ID = /^[\w-]{1,40}$/;
@@ -37,14 +37,14 @@ export function merge(base, incoming) {
 
 export function load(storage = globalThis.localStorage) {
   try {
-    return validate(JSON.parse(storage.getItem(KEY) ?? "null"));
+    return validate(JSON.parse(storage.getItem(STORAGE_ITEM) ?? "null"));
   } catch {
     return emptyState();
   }
 }
 
 export function save(state, storage = globalThis.localStorage) {
-  storage.setItem(KEY, JSON.stringify(state));
+  storage.setItem(STORAGE_ITEM, JSON.stringify(state));
 }
 
 /** State -> base64url text for a "#import=" link. */

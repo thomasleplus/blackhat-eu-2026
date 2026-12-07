@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark light;
+
   --bg: #14161a;
   --surface: #1d2026;
   --surface-2: #272b33;
@@ -12,7 +13,8 @@
   --skip: #6b7280;
   --warn: #ff6b5a;
   --radius: 10px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  font-family: system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.45;
 }
@@ -20,7 +22,7 @@
 @media (prefers-color-scheme: light) {
   :root {
     --bg: #f5f5f7;
-    --surface: #ffffff;
+    --surface: #fff;
     --surface-2: #eceef1;
     --text: #16181c;
     --muted: #5b616b;
@@ -47,6 +49,7 @@ body {
 a {
   color: inherit;
 }
+
 button,
 input,
 select,
@@ -54,7 +57,9 @@ textarea {
   font: inherit;
   color: inherit;
 }
+
 [hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: [hidden] must beat the display rules of styled elements. */
   display: none !important;
 }
 
@@ -67,6 +72,7 @@ textarea {
   color: var(--muted);
   border-bottom: 1px dashed var(--maybe);
 }
+
 .disclaimer strong {
   color: var(--maybe);
 }
@@ -86,6 +92,7 @@ textarea {
   padding: 0.4rem 0.75rem 0;
   font-size: 0.9rem;
 }
+
 .nownext p {
   margin: 0.2rem 0;
   color: var(--muted);
@@ -98,6 +105,7 @@ textarea {
   padding: 0.15rem 0;
   text-decoration: none;
 }
+
 .nn-label {
   flex: none;
   font-size: 0.7rem;
@@ -108,10 +116,12 @@ textarea {
   border-radius: 4px;
   background: var(--surface-2);
 }
+
 .nn-row.now .nn-label {
   background: var(--accent);
   color: #fff;
 }
+
 .nn-text {
   flex: 1;
   min-width: 0;
@@ -119,6 +129,7 @@ textarea {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
 .nn-when {
   flex: none;
   color: var(--muted);
@@ -129,6 +140,7 @@ textarea {
   overflow-x: auto;
   scrollbar-width: none;
 }
+
 .tabs a {
   flex: none;
   padding: 0.6rem 0.8rem;
@@ -136,6 +148,7 @@ textarea {
   color: var(--muted);
   border-bottom: 3px solid transparent;
 }
+
 .tabs a[aria-current="page"] {
   color: var(--text);
   border-bottom-color: var(--accent);
@@ -145,6 +158,7 @@ textarea {
 main {
   padding: 0.75rem;
 }
+
 main.narrow {
   max-width: 48rem;
   margin: 0 auto;
@@ -165,13 +179,16 @@ main.narrow {
   margin-bottom: 0.75rem;
   max-width: 48rem;
 }
+
 .filters input[type="search"] {
   flex: 1 1 100%;
 }
+
 .filters select {
   flex: 1 1 auto;
   min-width: 0;
 }
+
 .filters input[type="search"],
 .filters select,
 textarea,
@@ -181,6 +198,7 @@ textarea,
   border-radius: 8px;
   padding: 0.5rem 0.6rem;
 }
+
 .toggle {
   display: flex;
   align-items: center;
@@ -195,10 +213,12 @@ textarea,
   margin: 0;
   padding: 0;
 }
+
 .slot {
   margin-bottom: 1.1rem;
   scroll-margin-top: 7rem;
 }
+
 .slot-head {
   display: flex;
   align-items: baseline;
@@ -206,22 +226,27 @@ textarea,
   margin: 0 0 0.4rem;
   font-size: 1rem;
 }
+
 .slot-time {
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
+
 .slot-count,
 .slot-status {
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--muted);
 }
+
 .slot-status.ok {
   color: var(--must);
 }
+
 .slot-status.warn {
   color: var(--warn);
 }
+
 .cards {
   display: grid;
   gap: 0.5rem;
@@ -238,9 +263,6 @@ textarea,
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   padding-bottom: 0.3rem;
-}
-.lane > .card {
-  scroll-snap-align: start;
 }
 
 .break {
@@ -276,17 +298,26 @@ textarea,
   border-left: 5px solid var(--border);
   border-radius: var(--radius);
 }
+
 .card.is-must {
   border-left-color: var(--must);
 }
+
 .card.is-maybe {
   border-left-color: var(--maybe);
 }
+
 .card.is-skip {
   opacity: 0.55;
 }
+
 .card.is-conflict {
   box-shadow: 0 0 0 2px var(--warn);
+}
+
+/* After .card so the more specific selector comes later. */
+.lane > .card {
+  scroll-snap-align: start;
 }
 
 summary {
@@ -296,25 +327,31 @@ summary {
   display: grid;
   gap: 0.15rem;
 }
+
 summary::-webkit-details-marker {
   display: none;
 }
+
 .meta {
   font-size: 0.8rem;
   color: var(--muted);
 }
+
 .title {
   font-weight: 600;
 }
+
 .speakers {
   font-size: 0.85rem;
   color: var(--muted);
 }
+
 .badges {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
 }
+
 .badge,
 .chip {
   font-size: 0.72rem;
@@ -323,6 +360,7 @@ summary::-webkit-details-marker {
   background: var(--surface-2);
   color: var(--muted);
 }
+
 .badge.has-note {
   color: var(--text);
 }
@@ -331,23 +369,28 @@ summary::-webkit-details-marker {
   padding: 0 0.75rem 0.5rem;
   font-size: 0.92rem;
 }
+
 .body h3 {
   font-size: 0.9rem;
   margin: 0.9rem 0 0.3rem;
 }
+
 .body ul,
 .body ol {
   padding-left: 1.2rem;
 }
+
 .tracks {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
 }
-.people {
+
+.body .people {
   list-style: none;
-  padding: 0 !important;
+  padding: 0;
 }
+
 .note {
   display: grid;
   gap: 0.25rem;
@@ -355,11 +398,13 @@ summary::-webkit-details-marker {
   font-weight: 600;
   font-size: 0.85rem;
 }
+
 textarea {
   width: 100%;
   resize: vertical;
   font-weight: 400;
 }
+
 .official {
   display: inline-block;
   margin-top: 0.6rem;
@@ -371,6 +416,7 @@ textarea {
   gap: 0.4rem;
   padding: 0.3rem 0.75rem 0.65rem;
 }
+
 .picks button {
   flex: 1;
   padding: 0.45rem 0;
@@ -381,18 +427,22 @@ textarea {
   font-size: 0.9rem;
   cursor: pointer;
 }
+
 .picks button[aria-pressed="true"] {
   color: #fff;
   font-weight: 600;
 }
+
 .picks .pick-must[aria-pressed="true"] {
   background: var(--must);
   border-color: var(--must);
 }
+
 .picks .pick-maybe[aria-pressed="true"] {
   background: var(--maybe);
   border-color: var(--maybe);
 }
+
 .picks .pick-skip[aria-pressed="true"] {
   background: var(--skip);
   border-color: var(--skip);
@@ -407,16 +457,20 @@ textarea {
   padding: 0.75rem;
   margin-bottom: 0.9rem;
 }
+
 .panel h2 {
   font-size: 1.05rem;
   margin: 0 0 0.5rem;
 }
+
 .panel p {
   margin: 0.4rem 0;
 }
+
 .panel.attention {
   border-color: var(--maybe);
 }
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -424,6 +478,7 @@ textarea {
   align-items: center;
   margin: 0.5rem 0;
 }
+
 .btn {
   padding: 0.5rem 0.9rem;
   border-radius: 8px;
@@ -431,22 +486,27 @@ textarea {
   background: var(--surface-2);
   cursor: pointer;
 }
+
 .btn.primary {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
 }
+
 .btn.danger {
   color: var(--warn);
 }
+
 .hint {
   font-size: 0.85rem;
   color: var(--muted);
 }
+
 .linkbox {
   width: 100%;
   font-size: 0.8rem;
 }
+
 .stats {
   font-variant-numeric: tabular-nums;
 }

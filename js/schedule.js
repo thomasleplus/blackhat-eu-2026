@@ -30,6 +30,12 @@ export const dayLabel = (key) =>
   dayLabelFmt.format(Date.parse(`${key}T12:00:00Z`));
 /** "Victoria 4, Level 3" -> "Victoria 4" (every room is on Level 3). */
 export const shortRoom = (room) => room.replace(/,\s*Level \d+$/, "");
+/** "George V 1 & 2, Level 3" -> "george-v-1-2-level-3", for links to a room. */
+export const roomSlug = (room) =>
+  room
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 export const isPickable = (s) => s.kind !== "break";
 export const isLive = (s) => s.kind !== "on-demand";
@@ -67,6 +73,22 @@ export function slots(sessions, day) {
   return [...bySlot]
     .sort(([a], [b]) => a - b)
     .map(([startMs, list]) => ({ startMs, sessions: list }));
+}
+
+/** Rooms with live sessions in name order, each with its sessions in start order: [{ room, sessions }]. */
+export function rooms(sessions) {
+  const byRoom = new Map();
+  for (const s of sessions) {
+    if (!isLive(s)) continue;
+    if (!byRoom.has(s.room)) byRoom.set(s.room, []);
+    byRoom.get(s.room).push(s);
+  }
+  return [...byRoom]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([room, list]) => ({
+      room,
+      sessions: list.sort((a, b) => a.startMs - b.startMs),
+    }));
 }
 
 export const overlaps = (a, b) => a.startMs < b.endMs && b.startMs < a.endMs;

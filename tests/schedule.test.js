@@ -11,6 +11,8 @@ import {
   nowNext,
   picked,
   prepare,
+  roomSlug,
+  rooms,
   shortRoom,
   slots,
 } from "../js/schedule.js";
@@ -28,6 +30,26 @@ test("formats times in London time", () => {
   assert.equal(dayLabel("2026-12-09"), "Wed 9 Dec");
   assert.equal(shortRoom("Victoria 4, Level 3"), "Victoria 4");
   assert.equal(shortRoom("On-Demand"), "On-Demand");
+  assert.equal(roomSlug("George V 1 & 2, Level 3"), "george-v-1-2-level-3");
+});
+
+test("groups live sessions by room", () => {
+  const list = rooms(sessions);
+  const names = list.map((r) => r.room);
+  assert.deepEqual(
+    names,
+    [...names].sort((a, b) => a.localeCompare(b)),
+  );
+  assert.ok(!names.includes("On-Demand"));
+  assert.equal(new Set(names.map(roomSlug)).size, names.length);
+  for (const { room, sessions: here } of list) {
+    assert.ok(here.every((s) => s.room === room));
+    assert.ok(
+      here.every((s, i) => i === 0 || s.startMs >= here[i - 1].startMs),
+    );
+  }
+  const live = sessions.filter((s) => s.kind !== "on-demand").length;
+  assert.equal(list.flatMap((r) => r.sessions).length, live);
 });
 
 test("prepares the real data", () => {

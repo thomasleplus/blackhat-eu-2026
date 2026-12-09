@@ -14,6 +14,8 @@ import {
   nowNext,
   picked,
   prepare,
+  roomSlug,
+  rooms,
   shortRoom,
   slots,
 } from "./schedule.js";
@@ -33,6 +35,8 @@ const tabs = document.getElementById("tabs");
 const banner = document.getElementById("nownext");
 
 const PICK_LABELS = { must: "Must", maybe: "Maybe", skip: "Skip" };
+// The official venue map, saved by hand (see the README); the Map view copes with it missing.
+const FLOOR_PLAN = "data/floor-plan.png";
 const filters = { query: "", track: "", hideSkipped: false };
 
 let sessions = [];
@@ -108,6 +112,7 @@ const external = (href, text, cls) =>
   );
 const slotCode = (ms) => hhmm(ms).replace(":", "");
 const slotHref = (s) => `#/day/${s.day}/${slotCode(s.startMs)}`;
+const roomHref = (room) => `#/map/${roomSlug(room)}`;
 
 function download(filename, type, text) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -229,7 +234,13 @@ function sessionCard(s, { showDay = false } = {}) {
             state.notes[s.id] ?? "",
           ),
         ),
-        external(s.url, "Official session page ↗", "official"),
+        h(
+          "p",
+          { class: "links" },
+          live &&
+            h("a", { href: roomHref(s.room) }, "Find the room on the map"),
+          external(s.url, "Official session page ↗"),
+        ),
       ),
     ),
     h(
@@ -492,6 +503,96 @@ function renderOnDemand() {
       { class: "cards" },
       sessions.filter((s) => !isLive(s)).map((s) => sessionCard(s)),
     ),
+  );
+  window.scrollTo(0, 0);
+}
+
+function renderMap(slug) {
+  const t = now();
+  const list = rooms(sessions);
+  const target = list.find((r) => roomSlug(r.room) === slug)?.room;
+
+  const plan = h(
+    "figure",
+    { class: "plan" },
+    h("img", { src: FLOOR_PLAN, alt: "Venue floor plan" }),
+  );
+  const zoom = button("Zoom in", () => {
+    const zoomed = plan.classList.toggle("zoomed");
+    zoom.textContent = zoomed ? "Fit to screen" : "Zoom in";
+  });
+  const tools = h(
+    "div",
+    { class: "row" },
+    zoom,
+    external(FLOOR_PLAN, "Open full size ↗"),
+  );
+  plan.querySelector("img").addEventListener("error", () => {
+    tools.remove();
+    fill(
+      plan,
+      h(
+        "p",
+        { class: "empty" },
+        "The floor plan is not available. Rooms are listed below.",
+      ),
+    );
+  });
+
+  const when = (s) =>
+    s.day === dayKey(t)
+      ? hhmm(s.startMs)
+      : `${dayLabel(s.day)} ${hhmm(s.startMs)}`;
+  const directory = list.map(({ room, sessions: here }) => {
+    const { current, next } = nowNext(here, t);
+    const mine = picked(here, state.picks);
+    return h(
+      "section",
+      { class: `panel${room === target ? " attention" : ""}` },
+      h("h2", {}, room),
+      current.length > 0 &&
+        h(
+          "p",
+          {},
+          `Now: ${current[0].title} · until ${hhmm(current[0].endMs)}`,
+        ),
+      next.length > 0 &&
+        h("p", {}, `Next: ${next[0].title} · ${when(next[0])}`),
+      !current.length &&
+        !next.length &&
+        h("p", { class: "hint" }, "Nothing more scheduled here."),
+      mine.length > 0 &&
+        h(
+          "ul",
+          { class: "room-picks" },
+          mine.map((s) =>
+            h(
+              "li",
+              {},
+              h(
+                "a",
+                { href: slotHref(s) },
+                h(
+                  "span",
+                  { class: `tag-${state.picks[s.id]}` },
+                  PICK_LABELS[state.picks[s.id]],
+                ),
+                ` ${dayLabel(s.day)} ${hhmm(s.startMs)} · ${s.title}`,
+              ),
+            ),
+          ),
+        ),
+    );
+  });
+
+  fill(
+    main,
+    target &&
+      h("p", { class: "looking-for" }, "Looking for ", h("strong", {}, target)),
+    plan,
+    tools,
+    h("h2", { class: "day-head" }, "Rooms"),
+    directory,
   );
   window.scrollTo(0, 0);
 }
@@ -766,6 +867,7 @@ function renderTabs(active) {
     ]),
     ["#/mine", "My picks", "mine"],
     ["#/ondemand", "On-demand", "ondemand"],
+    ["#/map", "Map", "map"],
     ["#/data", "Data", "data"],
   ];
   fill(
@@ -799,7 +901,7 @@ function takeImportLink() {
 function route() {
   if (location.hash.startsWith("#import=")) takeImportLink();
   const [, view, arg, slot] =
-    location.hash.match(/^#\/(\w+)(?:\/([\d-]+))?(?:\/(\d{4}))?$/) ?? [];
+    location.hash.match(/^#\/(\w+)(?:\/([\w-]+))?(?:\/(\d{4}))?$/) ?? [];
   // Timelines use the full screen width for side-by-side sessions; other views stay readable.
   main.classList.toggle("narrow", view !== "day" && view !== "mine");
   if (view === "day" && dayKeys.includes(arg)) {
@@ -808,6 +910,9 @@ function route() {
   } else if (view === "mine" || view === "ondemand" || view === "data") {
     renderTabs(view);
     ({ mine: renderMine, ondemand: renderOnDemand, data: renderData })[view]();
+  } else if (view === "map") {
+    renderTabs(view);
+    renderMap(arg);
   } else {
     const today = dayKey(now());
     location.replace(`#/day/${dayKeys.includes(today) ? today : dayKeys[0]}`);

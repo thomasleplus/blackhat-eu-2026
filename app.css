@@ -513,34 +513,10 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* Map view */
+/* Rooms view */
 
 .looking-for {
   margin: 0 0 0.6rem;
-}
-
-.plan {
-  margin: 0;
-  overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.plan img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Natural size, panned inside the frame. */
-.plan.zoomed {
-  max-height: 75vh;
-}
-
-.plan.zoomed img {
-  width: auto;
-  max-width: none;
 }
 
 .room-picks {

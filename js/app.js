@@ -35,8 +35,6 @@ const tabs = document.getElementById("tabs");
 const banner = document.getElementById("nownext");
 
 const PICK_LABELS = { must: "Must", maybe: "Maybe", skip: "Skip" };
-// The official venue map, saved by hand (see the README); the Map view copes with it missing.
-const FLOOR_PLAN = "data/floor-plan.png";
 const filters = { query: "", track: "", hideSkipped: false };
 
 let sessions = [];
@@ -112,7 +110,7 @@ const external = (href, text, cls) =>
   );
 const slotCode = (ms) => hhmm(ms).replace(":", "");
 const slotHref = (s) => `#/day/${s.day}/${slotCode(s.startMs)}`;
-const roomHref = (room) => `#/map/${roomSlug(room)}`;
+const roomHref = (room) => `#/rooms/${roomSlug(room)}`;
 
 function download(filename, type, text) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -238,7 +236,7 @@ function sessionCard(s, { showDay = false } = {}) {
           "p",
           { class: "links" },
           live &&
-            h("a", { href: roomHref(s.room) }, "Find the room on the map"),
+            h("a", { href: roomHref(s.room) }, "What else is on in this room"),
           external(s.url, "Official session page ↗"),
         ),
       ),
@@ -507,37 +505,10 @@ function renderOnDemand() {
   window.scrollTo(0, 0);
 }
 
-function renderMap(slug) {
+function renderRooms(slug) {
   const t = now();
   const list = rooms(sessions);
   const target = list.find((r) => roomSlug(r.room) === slug)?.room;
-
-  const plan = h(
-    "figure",
-    { class: "plan" },
-    h("img", { src: FLOOR_PLAN, alt: "Venue floor plan" }),
-  );
-  const zoom = button("Zoom in", () => {
-    const zoomed = plan.classList.toggle("zoomed");
-    zoom.textContent = zoomed ? "Fit to screen" : "Zoom in";
-  });
-  const tools = h(
-    "div",
-    { class: "row" },
-    zoom,
-    external(FLOOR_PLAN, "Open full size ↗"),
-  );
-  plan.querySelector("img").addEventListener("error", () => {
-    tools.remove();
-    fill(
-      plan,
-      h(
-        "p",
-        { class: "empty" },
-        "The floor plan is not available. Rooms are listed below.",
-      ),
-    );
-  });
 
   const when = (s) =>
     s.day === dayKey(t)
@@ -589,8 +560,6 @@ function renderMap(slug) {
     main,
     target &&
       h("p", { class: "looking-for" }, "Looking for ", h("strong", {}, target)),
-    plan,
-    tools,
     h("h2", { class: "day-head" }, "Rooms"),
     directory,
   );
@@ -867,7 +836,7 @@ function renderTabs(active) {
     ]),
     ["#/mine", "My picks", "mine"],
     ["#/ondemand", "On-demand", "ondemand"],
-    ["#/map", "Map", "map"],
+    ["#/rooms", "Rooms", "rooms"],
     ["#/data", "Data", "data"],
   ];
   fill(
@@ -910,9 +879,9 @@ function route() {
   } else if (view === "mine" || view === "ondemand" || view === "data") {
     renderTabs(view);
     ({ mine: renderMine, ondemand: renderOnDemand, data: renderData })[view]();
-  } else if (view === "map") {
+  } else if (view === "rooms") {
     renderTabs(view);
-    renderMap(arg);
+    renderRooms(arg);
   } else {
     const today = dayKey(now());
     location.replace(`#/day/${dayKeys.includes(today) ? today : dayKeys[0]}`);

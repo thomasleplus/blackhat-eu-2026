@@ -1,5 +1,7 @@
 # Black Hat EU 2026 Planner
 
+[![NPM](https://github.com/thomasleplus/blackhat-eu-2026/actions/workflows/npm.yml/badge.svg?branch=main)](https://github.com/thomasleplus/blackhat-eu-2026/actions?query=workflow:"NPM"+branch:main)
+
 > [!WARNING]
 > **Use at your own risk.** This app was coded with AI. It comes with no guarantee of any kind: it may not work, the
 > schedule may be inaccurate or incomplete, and your picks and notes may be lost. Always check the official schedule.

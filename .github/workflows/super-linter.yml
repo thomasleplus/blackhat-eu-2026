@@ -11,14 +11,10 @@ name: Lint Code Base
 # https://help.github.com/en/articles/workflow-syntax-for-github-actions
 #
 
-#############################
-# Start the job on all push #
-#############################
+###########################################
+# Run by hand only, once before archiving #
+###########################################
 on:
-  push:
-  pull_request:
-  schedule:
-    - cron: "0 0 * * 0"
   workflow_dispatch:
 
 permissions: {}
@@ -80,9 +76,7 @@ jobs:
           PYTHON_RUFF_CONFIG_FILE: pyproject.toml
           PYTHON_RUFF_FORMAT_CONFIG_FILE: pyproject.toml
           SAVE_SUPER_LINTER_SUMMARY: true
-          TRIVY_SCANNERS: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'vuln,misconfig,secret' || 'misconfig,secret'}}
+          TRIVY_SCANNERS: vuln,misconfig,secret
           VALIDATE_ALL_CODEBASE: true
-          # Only lint commit messages when the run was triggered by a commit
-          # (push / pull_request); schedule and workflow_dispatch runs have no
-          # triggering commit for commitlint to check.
-          VALIDATE_GIT_COMMITLINT: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'false' || '' }}
+          # Manual runs have no triggering commit for commitlint to check.
+          VALIDATE_GIT_COMMITLINT: false

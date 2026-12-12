@@ -6,7 +6,9 @@
 > **Use at your own risk.** This app was coded with AI. It comes with no guarantee of any kind: it may not work, the
 > schedule may be inaccurate or incomplete, and your picks and notes may be lost. Always check the official schedule.
 
-Personal, offline-capable planner for the Black Hat Europe 2026 Briefings (9–10 December 2026, ExCeL London).
+Personal, offline-capable planner for the
+[Black Hat Europe 2026 Briefings](https://www.blackhat.com/eu-26/briefings/schedule/) (9–10 December 2026,
+ExCeL London).
 
 **Open the app: <https://thomasleplus.github.io/blackhat-eu-2026/>**
 
@@ -44,7 +46,7 @@ python3 scripts/make_icons.py   # redraw the icons
 python3 -m http.server 8026     # serve locally on http://localhost:8026
 ```
 
-To refresh the schedule, open `https://www.blackhat.com/europe/briefings/schedule/sessions.json` in a browser,
+To refresh the schedule, open `https://www.blackhat.com/eu-26/briefings/schedule/sessions.json` in a browser,
 save it as `raw/sessions.json`, and run the build script. Keynotes are added by hand in `build_data.py`; their
 times come from a third-party listing and are flagged as unconfirmed in the app.
 

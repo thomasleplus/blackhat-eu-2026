@@ -13,7 +13,7 @@ const session = (id, start, end, extra = {}) => ({
   tracks: ["Malware"],
   speakers: [{ name: "Ada", company: "ACME" }],
   description: "",
-  url: `https://www.blackhat.com/europe/briefings/schedule/#talk-${id}`,
+  url: `https://www.blackhat.com/eu-26/briefings/schedule/#talk-${id}`,
   ...extra,
 });
 

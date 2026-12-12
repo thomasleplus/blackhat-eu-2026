@@ -17,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "raw"
 OUT = ROOT / "data" / "sessions.json"
-SCHEDULE_URL = "https://www.blackhat.com/europe/briefings/schedule/"
+# Archived event pages: the /europe/ pages move on to the next edition.
+SCHEDULE_URL = "https://www.blackhat.com/eu-26/briefings/schedule/"
 SPEAKERS_URL = SCHEDULE_URL + "speakers.html"
 
 # Keynotes are not part of the briefings feed. Times come from a third-party agenda
@@ -160,7 +161,7 @@ def main():
                 "description": "",
                 "takeaways": "",
                 "unconfirmed": True,
-                "url": "https://www.blackhat.com/europe/features.html",
+                "url": "https://www.blackhat.com/eu-26/features.html",
                 **k,
             }
         )

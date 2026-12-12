@@ -58,6 +58,37 @@ GitHub Pages, "Deploy from a branch", branch `main`, folder `/`. The service wor
 refreshes them in the background, so a new deploy shows up on the second load. After changing the list of files,
 update `FILES` in `sw.js` and bump `CACHE`.
 
+## Before archiving
+
+1. Run the lint workflow (`super-linter.yml`) once from the Actions tab: it only runs by hand. Or run Super-Linter
+   locally with Docker, adding the rest of the workflow's `env` block (all but the tokens) as more `-e` flags:
+
+   ```sh
+   docker run --rm -v "$PWD":/tmp/lint -e RUN_LOCAL=true -e DEFAULT_BRANCH=main -e LINTER_RULES_PATH=. \
+     -e FILTER_REGEX_EXCLUDE='(data/sessions\.json)$' -e VALIDATE_GIT_COMMITLINT=false \
+     ghcr.io/super-linter/super-linter:v9.0.0
+   ```
+
+2. Disable Actions in the repository settings (Settings, Actions, General).
+3. Archive the repository (Settings, General, Danger Zone).
+
+## Starting a new conference from this repository
+
+- Create the new repository as a copy or from a template, not as a fork: GitHub does not turn on Dependabot version
+  updates for forks automatically.
+- Committing `.github/dependabot.yml` starts a Dependabot check, which opens one `all-actions` PR for every outdated
+  action (at least 7 days old). Read the release notes of major bumps. `automerge.yml` approves grouped PRs and turns
+  on auto-merge, so review them before the checks pass.
+- To update the actions before pushing instead: `pinact run --update --min-age 7`.
+- For a read-only report of outdated dependencies: `npx renovate --platform=local`.
+- For known CVEs in the pinned actions: `zizmor .github/workflows` with a GitHub token (`GH_TOKEN`), which turns on
+  its `known-vulnerable-actions` audit.
+- No tool tracks these, so check them by hand:
+  - The Super-Linter image tag, and anything else pulled inside actions
+  - `node-version` in `npm.yml`, against the [Node.js release schedule](https://nodejs.org/en/about/previous-releases)
+  - The schema versions in `.biome.json` and the other linter configurations
+  - Whether each workflow is still needed
+
 ## Contributing
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
